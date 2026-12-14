@@ -380,27 +380,24 @@ const WEBTOONS = [
   }
 ];
 
-/* url 에 주소를 넣으면 카드가 생깁니다. 비워두면 '샘플 자리'로 보입니다.
-   유튜브: https://www.youtube.com/shorts/영상ID  또는  https://youtu.be/영상ID
-   인스타: https://www.instagram.com/reel/코드/          */
 const VIDEOS = [
   {
-    platform: 'youtube',
-    title: '유튜브 쇼츠',
-    tag: 'YouTube Shorts',
-    date: '',
-    url: '',
-    desc: '링크를 넣으면 세로 영상이 여기서 바로 재생됩니다.',
-    alt: '유튜브 쇼츠 샘플 자리'
+    title: '거절을 못 하면 생기는 일',
+    tag: '사막여우 쇼츠',
+    date: '2026.12.14',
+    file: 'videos/refusal-fox.mp4',
+    thumb: 'images/video1_thumb.jpg',
+    desc: '“아 네, 제가 할게요!” 여기, 거절을 못 하는 사막여우가 있습니다.',
+    alt: '거절을 못 하면 생기는 일 쇼츠 영상'
   },
   {
-    platform: 'instagram',
-    title: '인스타 릴스',
-    tag: 'Instagram Reels',
-    date: '',
-    url: '',
-    desc: '릴스 주소를 넣으면 카드에서 바로 열립니다.',
-    alt: '인스타 릴스 샘플 자리'
+    title: '내 말에만 답이 없을 때',
+    tag: '사막여우 쇼츠',
+    date: '2026.12.14',
+    file: 'videos/unanswered-fox.mp4',
+    thumb: 'images/video2_thumb.jpg',
+    desc: '“얘들아, 나 오늘 좀 힘들었어…” 내 말에만 답이 없을 때, 왜 이렇게 서운할까요?',
+    alt: '내 말에만 답이 없을 때 쇼츠 영상'
   }
 ];
 
@@ -522,11 +519,10 @@ function cardHTML(item, i){
   }
   if(item.type === 'video'){
     const yt = ytId(item.url);
-    const empty = !item.url;
-    const cover = yt
-      ? `<img src="https://i.ytimg.com/vi/${esc(yt)}/oar2.jpg" alt="${esc(item.alt)}" loading="lazy" decoding="async"
-             onerror="this.style.display='none'">`
-      : '';
+    const empty = !item.url && !item.file;
+    const cover = item.file && item.thumb
+      ? `<img src="${esc(item.thumb)}" alt="${esc(item.alt)}" loading="lazy" decoding="async">`
+      : (yt ? `<img src="https://i.ytimg.com/vi/${esc(yt)}/oar2.jpg" alt="${esc(item.alt)}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : '');
     return `<article class="card card--video${empty ? ' card--empty' : ''}" data-idx="${idx}" tabindex="0" role="button"
               aria-label="${esc(item.title)} ${empty ? '샘플 자리 안내 보기' : '재생'}">
       <div class="thumb thumb--video">
@@ -616,7 +612,15 @@ function openItem(idx){
   } else if(item.type === 'video'){
     const yt = ytId(item.url);
     const ig = igInfo(item.url);
-    if(yt){
+    if(item.file){
+      lbMedia.className = 'lb-media lb-media--video';
+      lbMedia.innerHTML = `<video src="${esc(item.file)}" poster="${esc(item.thumb||'')}" controls autoplay playsinline style="width:100%;height:100%;max-height:80vh;border-radius:12px;background:#000;object-fit:contain;"></video>`;
+      lbCap.innerHTML = `<div class="lb-meta"><span>${esc(item.tag)}</span>${item.date ? `<span class="sep">·</span><span>${esc(item.date)}</span>` : ''}<span class="sep">·</span><span>${pos+1} / ${total}</span></div>
+        <h2 id="lbTitle">${esc(item.title)}</h2><p>${esc(item.desc)}</p>
+        <a class="lb-dl" href="${esc(item.file)}" download>영상 다운로드
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>`;
+    } else if(yt){
       lbMedia.className = 'lb-media lb-media--video';
       lbMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(yt)}?autoplay=1&playsinline=1&rel=0" title="${esc(item.title)}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
