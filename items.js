@@ -90,6 +90,16 @@ const WEBTOONS = [
 
 const VIDEOS = [
   {
+    topic: 'emotion',
+    title: '축하하면서도 마음이 작아질 때',
+    tag: '사막여우 쇼츠 · 감성',
+    date: '2026.12.14',
+    file: 'videos/my-pace.mp4',
+    thumb: 'images/video3_thumb.jpg',
+    desc: '남 좋은 소식에 축하하면서도 작아지는 마음. 오늘은 남 속도가 아니라, 내 속도를 믿어볼래요.',
+    alt: '축하하면서도 마음이 작아질 때 — 오늘은 내 속도를 믿어볼래 사막여우 쇼츠'
+  },
+  {
     topic: 'relationship',
     title: '거절을 못 하면 생기는 일',
     tag: '사막여우 쇼츠',
