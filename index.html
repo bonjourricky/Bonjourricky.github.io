@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>
+  /* 저장된 테마를 그리고 나서 바로 적용해 화면 깜박임을 막습니다 */
+  try{
+    var t = localStorage.getItem('rikki-theme');
+    if(!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  }catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리키의 아카이브 (리키.홈페이지.한국)</title>
+<meta name="description" content="쇼츠와 사막여우 웹툰, 글귀와 자료를 한곳에 모아두는 리키의 개인 아카이브.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="리키의 아카이브 (리키.홈페이지.한국)">
+<meta property="og:description" content="쇼츠와 사막여우 웹툰, 글귀와 자료를 한곳에 모아두는 리키의 개인 아카이브.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f2ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f2ea'/%3E%3Cpath d='M14 12c-1.7-.6-3 .7-2.5 2.4l4.6 13.2A21 21 0 0 0 12 39c0 11 9 19 20 19s20-8 20-19c0-4.3-1.5-8.4-4.1-11.4l4.6-13.2C53 12.7 51.7 11.4 50 12l-12.6 4.4a23 23 0 0 0-12.8 0L14 12Z' fill='%23b96a34'/%3E%3Ccircle cx='25' cy='38' r='2.6' fill='%23f7f2ea'/%3E%3Ccircle cx='39' cy='38' r='2.6' fill='%23f7f2ea'/%3E%3Cpath d='M32 45l-2.6 3.2h5.2L32 45Z' fill='%23f7f2ea'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f2ea; --bg-2:#efe5d7; --surface:#fffdfa; --surface-2:#f3eadc;
+  --ink:#221d18; --ink-2:#5b5045; --ink-3:#8e8173;
+  --line:rgba(34,29,24,.10); --line-strong:rgba(34,29,24,.16);
+  --accent:#b0612c; --accent-soft:#ecd3ba;
+  --head-bg:rgba(247,242,234,.82);
+  --shadow:0 1px 2px rgba(34,29,24,.05), 0 14px 34px -22px rgba(34,29,24,.45);
+  --shadow-hover:0 2px 4px rgba(34,29,24,.06), 0 26px 50px -28px rgba(34,29,24,.5);
+  --radius:18px;
+}
+html[data-theme="dark"]{
+  --bg:#121010; --bg-2:#1d1714; --surface:#1b1715; --surface-2:#231d19;
+  --ink:#f4ede4; --ink-2:#c0b2a3; --ink-3:#8b7d6f;
+  --line:rgba(244,237,228,.10); --line-strong:rgba(244,237,228,.18);
+  --accent:#e39a63; --accent-soft:#3b2a1c;
+  --head-bg:rgba(18,16,16,.78);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 40px -24px rgba(0,0,0,.9);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.5), 0 28px 56px -28px rgba(0,0,0,.95);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  background-image:
+    radial-gradient(900px 480px at 12% -8%, var(--bg-2), transparent 70%),
+    radial-gradient(700px 420px at 105% 2%, var(--surface-2), transparent 65%);
+  background-repeat:no-repeat;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.5; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .3s ease, color .3s ease;
+}
+img{max-width:100%; display:block}
+[hidden]{display:none !important}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px; margin:0 auto; padding:0 clamp(16px,4vw,32px)}
+
+/* ---------- header ---------- */
+.site-head{position:sticky; top:0; z-index:40; background:var(--head-bg); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid var(--line)}
+.head-row{display:flex; align-items:center; justify-content:space-between; gap:16px; height:66px}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none}
+.brand svg{width:32px; height:32px; flex:0 0 auto}
+.brand-text{display:flex; flex-direction:column; line-height:1.15}
+.brand-text strong{font-size:16px; font-weight:800; letter-spacing:-.03em}
+.brand-text small{font-size:11px; color:var(--ink-3); letter-spacing:.01em; margin-top:2px}
+.theme-toggle{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--ink-2); background:var(--surface); transition:border-color .2s, color .2s, transform .2s}
+.theme-toggle:hover{border-color:var(--line-strong); color:var(--ink); transform:rotate(-8deg)}
+.theme-toggle svg{width:17px; height:17px}
+html[data-theme="light"] .icon-moon{display:none}
+html[data-theme="dark"] .icon-sun{display:none}
+
+.filters{border-top:1px solid transparent}
+.filters .wrap{display:flex; gap:8px; overflow-x:auto; padding-top:2px; padding-bottom:12px; scrollbar-width:none}
+.filters .wrap::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:100px; border:1px solid var(--line); background:transparent; color:var(--ink-2); font-size:13.5px; font-weight:600; letter-spacing:-.01em; transition:background .2s, color .2s, border-color .2s}
+.chip:hover{border-color:var(--line-strong); color:var(--ink)}
+.chip .n{font-size:11px; font-variant-numeric:tabular-nums; padding:1px 6px; border-radius:100px; background:var(--surface-2); color:var(--ink-3)}
+.chip.is-active{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.chip.is-active .n{background:rgba(255,255,255,.18); color:inherit}
+html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 26px; max-width:660px; margin:0}
+.eyebrow{margin:0; font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--accent)}
+.hero h1{margin:12px 0 0; font-size:clamp(30px,5vw,46px); font-weight:850; letter-spacing:-.04em; line-height:1.14}
+.hero p{margin:14px 0 0; color:var(--ink-2); font-size:15.5px; line-height:1.65; max-width:56ch}
+.stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+.stat{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border:1px solid var(--line); border-radius:100px; background:var(--surface); font-size:12.5px; color:var(--ink-2)}
+.stat b{color:var(--ink); font-weight:700}
+
+/* ---------- tip ---------- */
+.tip{display:flex; gap:12px; align-items:flex-start; margin:6px auto 22px; max-width:660px; padding:15px 17px; border:1px dashed var(--line-strong); border-radius:14px; background:var(--surface); color:var(--ink-2); font-size:13px; line-height:1.6}
+.tip .dot{flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:7px}
+.tip p{margin:0; flex:1; min-width:0}
+.tip strong{color:var(--ink); font-weight:700}
+.tip code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; padding:2px 6px; border-radius:6px; background:var(--surface-2); color:var(--ink)}
+
+/* ---------- grid ---------- */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:20px; align-items:start; padding:4px 0 70px}
+.grid--narrow{max-width:660px; margin:0 auto; grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); cursor:pointer; text-align:left; padding:0; transition:transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s, border-color .3s}
+.card:hover{transform:translateY(-4px); box-shadow:var(--shadow-hover); border-color:var(--line-strong)}
+.card:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.thumb{position:relative; aspect-ratio:3/4; background:var(--surface-2); overflow:hidden}
+.thumb img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.card:hover .thumb img{transform:scale(1.045)}
+.badge{position:absolute; top:10px; left:10px; z-index:2; padding:4px 9px; border-radius:100px; background:rgba(22,17,13,.58); color:#fff; font-size:11px; font-weight:600; letter-spacing:.01em; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.card-body{display:flex; flex-direction:column; gap:5px; padding:14px 16px 16px}
+.meta{display:flex; align-items:center; gap:8px}
+.tag{margin:0; font-size:11.5px; font-weight:700; letter-spacing:.01em; color:var(--accent)}
+.cat{margin-left:auto; font-size:10.5px; color:var(--ink-3); letter-spacing:.01em; white-space:nowrap}
+.card-body h3{margin:0; font-size:15.5px; font-weight:750; letter-spacing:-.025em; line-height:1.36}
+.desc{margin:0; font-size:13px; line-height:1.55; color:var(--ink-2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+
+/* video cards */
+.thumb--video{display:grid; place-items:center; aspect-ratio:4/5; background:linear-gradient(155deg,var(--surface-2),var(--surface) 70%)}
+.thumb--video img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.92}
+.play{position:relative; z-index:2; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:rgba(22,17,13,.72); color:#fff; backdrop-filter:blur(6px); box-shadow:0 8px 24px -8px rgba(0,0,0,.6); transition:transform .3s, background .3s}
+.play svg{width:18px; height:18px; margin-left:2px; fill:currentColor}
+.card:hover .play{transform:scale(1.08); background:var(--accent)}
+.card--empty{border-style:dashed; box-shadow:none; background:transparent}
+.card--empty .thumb{background:transparent}
+.card--empty .thumb--video{aspect-ratio:4/5}
+.card--empty .play{width:44px; height:44px; border-width:1px}
+.hint{position:absolute; left:8px; right:8px; bottom:12px; text-align:center; font-size:11px; line-height:1.5; color:var(--ink-2); letter-spacing:.01em}
+.card--empty .card-body{opacity:.85}
+.card--empty .play{background:transparent; color:var(--ink-3); border:1px dashed var(--line-strong)}
+
+/* note cards */
+.card--note{background:linear-gradient(175deg,var(--surface),var(--surface-2)); padding:22px 20px 18px; min-height:236px; gap:0}
+.card--note .q{font-family:Georgia,"Times New Roman",serif; font-size:40px; line-height:.7; color:var(--accent-soft); height:24px}
+.card--note h3{margin:14px 0 8px; font-size:18.5px; font-weight:800; letter-spacing:-.03em; line-height:1.35}
+.card--note .desc{-webkit-line-clamp:4; font-size:13px}
+.card--note .more{margin-top:auto; padding-top:14px; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-3); font-weight:600}
+.card--note .more svg{width:12px; height:12px; transition:transform .3s}
+.card--note:hover .more svg{transform:translateX(3px)}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line); padding:26px 0 44px}
+.site-foot .wrap{display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:baseline; color:var(--ink-3); font-size:12.5px}
+.site-foot strong{color:var(--ink-2); font-weight:600}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:clamp(10px,3vw,34px)}
+.lb[hidden]{display:none}
+.lb-backdrop{position:absolute; inset:0; background:rgba(10,8,7,.76); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); animation:fade .25s ease}
+.lb-panel{position:relative; z-index:2; width:min(980px,100%); max-height:100%; display:flex; flex-direction:column; align-items:center; gap:14px; animation:pop .32s cubic-bezier(.2,.8,.3,1)}
+.lb-panel--note{width:min(720px,100%)}
+.lb-media{display:flex; justify-content:center; align-items:center; width:100%; max-height:min(74vh,820px)}
+.lb-media img{width:auto; max-width:100%; max-height:min(74vh,820px); border-radius:14px; box-shadow:0 40px 90px -30px rgba(0,0,0,.9); background:#fff}
+.lb-media--video{display:block; width:auto; aspect-ratio:9/16; height:min(76vh,760px); max-height:none; border-radius:14px; overflow:hidden; background:#000; box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.lb-media--video iframe{display:block; width:100%; height:100%; border:0}
+.lb-caption{max-width:660px; text-align:center; color:#f5efe8}
+.lb-meta{display:flex; justify-content:center; align-items:center; gap:10px; font-size:11.5px; color:rgba(245,239,232,.6); letter-spacing:.02em}
+.lb-meta .sep{opacity:.45}
+.lb-caption h2{margin:6px 0 0; font-size:19px; font-weight:750; letter-spacing:-.02em}
+.lb-caption p{margin:7px 0 0; font-size:13.5px; line-height:1.6; color:rgba(245,239,232,.74)}
+.lb-dl{display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:7px 13px; border:1px solid rgba(245,239,232,.24); border-radius:100px; font-size:12px; color:rgba(245,239,232,.86); text-decoration:none; transition:border-color .2s, background .2s}
+.lb-dl:hover{border-color:rgba(245,239,232,.5); background:rgba(245,239,232,.08)}
+.lb-dl svg{width:13px; height:13px}
+.lb-btn{position:fixed; z-index:3; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid rgba(245,239,232,.22); background:rgba(25,20,17,.55); color:#f5efe8; backdrop-filter:blur(10px); transition:background .2s, transform .2s}
+.lb-btn:hover{background:rgba(245,239,232,.16)}
+.lb-btn svg{width:18px; height:18px}
+.lb-close{top:clamp(12px,2.4vw,26px); right:clamp(12px,2.4vw,26px)}
+.lb-prev{left:clamp(8px,1.6vw,22px); top:50%; margin-top:-22px}
+.lb-next{right:clamp(8px,1.6vw,22px); top:50%; margin-top:-22px}
+.lb-btn[hidden]{display:none}
+
+/* note sheet */
+.note-sheet{width:100%; max-height:78vh; overflow:auto; padding:clamp(22px,4vw,40px); background:var(--surface); color:var(--ink); border-radius:18px; box-shadow:0 40px 90px -30px rgba(0,0,0,.9); text-align:left; overscroll-behavior:contain}
+.note-sheet .eyebrow{margin-bottom:8px}
+.note-sheet h2{margin:0; font-size:clamp(21px,3.2vw,27px); font-weight:820; letter-spacing:-.03em; line-height:1.3}
+.note-sheet .lead{margin:10px 0 0; color:var(--ink-2); font-size:14px; line-height:1.65}
+.note-sheet h3{margin:26px 0 8px; font-size:13px; font-weight:750; letter-spacing:.02em; color:var(--accent)}
+.note-sheet p, .note-sheet li{font-size:14.5px; line-height:1.78; color:var(--ink-2); margin:0 0 8px}
+.note-sheet strong{color:var(--ink); font-weight:700}
+.note-sheet ul,.note-sheet ol{margin:6px 0 12px; padding-left:19px}
+.note-sheet li::marker{color:var(--accent)}
+.note-sheet blockquote{margin:14px 0; padding:2px 0 2px 15px; border-left:3px solid var(--accent-soft)}
+.note-sheet blockquote p{margin:0 0 4px; color:var(--ink)}
+.note-sheet .src{font-size:12px; color:var(--ink-3); margin-top:2px}
+.note-sheet .caveat{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3)}
+.note-sheet .done{margin-top:24px; width:100%; padding:12px; border-radius:12px; border:1px solid var(--line-strong); font-size:13.5px; font-weight:650; color:var(--ink); background:var(--surface-2)}
+.note-sheet .done:hover{background:var(--accent-soft)}
+
+/* video guide sheet */
+.vid-guide{width:100%; padding:clamp(22px,4vw,36px); border-radius:18px; background:var(--surface); color:var(--ink); box-shadow:0 40px 90px -30px rgba(0,0,0,.9); text-align:left}
+.vid-guide h2{margin:8px 0 0; font-size:21px; font-weight:800; letter-spacing:-.03em}
+.vid-guide p{font-size:14px; line-height:1.75; color:var(--ink-2); margin:10px 0 0}
+.vid-guide pre{margin:14px 0 0; padding:14px 16px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line); overflow:auto; font-size:12px; line-height:1.6; color:var(--ink); white-space:pre-wrap; word-break:break-all}
+.vid-guide code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0; transform:translateY(10px) scale(.985)}to{opacity:1; transform:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .card--note{grid-column:span 2}
+}
+@media (max-width:760px){
+  .head-row{height:58px}
+  .brand svg{width:28px; height:28px}
+  .brand-text strong{font-size:15px}
+  .hero{padding:34px 0 20px}
+  .hero p{font-size:14.5px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-bottom:52px}
+  .card-body{padding:11px 12px 13px}
+  .card-body h3{font-size:13.5px}
+  .desc{font-size:11.5px}
+  .tag{font-size:10.5px}
+  .badge{font-size:10px; padding:3px 7px; top:8px; left:8px}
+  .card--empty .play{width:36px; height:36px}
+  .hint{font-size:10px; bottom:8px; line-height:1.4}
+  .card--note{grid-column:1/-1; min-height:0; padding:19px 18px 16px}
+  .card--note h3{font-size:17px}
+  .card--note .desc{font-size:12.5px; -webkit-line-clamp:3}
+  .lb-media img,.lb-media{max-height:66vh}
+  .lb-media--video{height:min(68vh,640px)}
+  .lb-caption h2{font-size:16px}
+  .lb-caption p{font-size:12.5px}
+  .lb-btn{width:38px; height:38px}
+  .lb-prev{left:8px} .lb-next{right:8px}
+  .lb-close{width:40px;height:40px}
+  .lb-panel{gap:10px}
+  .note-sheet{max-height:82vh; padding:22px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="리키의 아카이브 처음으로">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 12c-1.7-.6-3 .7-2.5 2.4l4.6 13.2A21 21 0 0 0 12 39c0 11 9 19 20 19s20-8 20-19c0-4.3-1.5-8.4-4.1-11.4l4.6-13.2C53 12.7 51.7 11.4 50 12l-12.6 4.4a23 23 0 0 0-12.8 0L14 12Z" fill="currentColor" style="color:var(--accent)"/>
+        <circle cx="25" cy="38" r="2.7" fill="var(--bg)"/>
+        <circle cx="39" cy="38" r="2.7" fill="var(--bg)"/>
+        <path d="M32 45.5 29.4 49h5.2L32 45.5Z" fill="var(--bg)"/>
+      </svg>
+      <span class="brand-text">
+        <strong>리키의 아카이브</strong>
+        <small>리키.홈페이지.한국</small>
+      </span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트·다크 테마 바꾸기" title="테마 바꾸기">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+  <nav class="filters" aria-label="카테고리 필터">
+    <div class="wrap" id="filters">
+      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="n" data-count="all">0</span></button>
+      <button class="chip" type="button" data-filter="shorts" aria-pressed="false">쇼츠·영상 <span class="n" data-count="shorts">0</span></button>
+      <button class="chip" type="button" data-filter="webtoon" aria-pressed="false">사막여우 웹툰 <span class="n" data-count="webtoon">0</span></button>
+      <button class="chip" type="button" data-filter="note" aria-pressed="false">자료·메모 <span class="n" data-count="note">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Personal Archive</p>
+      <h1>리키의 아카이브</h1>
+      <p>쇼츠와 사막여우 웹툰, 그리고 지나가며 적어 둔 글귀와 자료. 흩어지지 않게 한곳에 모아두는 개인 아카이브입니다.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tip" id="videoTip" hidden>
+      <span class="dot" aria-hidden="true"></span>
+      <p style="margin:0"><strong>영상은 링크만 붙이면 카드가 됩니다.</strong> <code>index.html</code> 아래쪽 <code>VIDEOS</code> 목록에 유튜브 쇼츠·인스타 릴스 주소를 넣으면 썸네일과 재생 버튼이 자동으로 붙습니다. 지금 보이는 두 칸은 링크를 넣기 전의 <strong>샘플 자리</strong>입니다.</p>
+    </div>
+    <section class="grid" id="grid" aria-label="아카이브 목록"></section>
+    <noscript><p style="padding:0 0 60px;color:var(--ink-2)">이 페이지는 자바스크립트로 목록을 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 <strong>리키</strong> · 리키.홈페이지.한국</span>
+    <span>사막여우 웹툰과 글귀를 모으는 개인 아카이브</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <div class="lb-backdrop" data-close="1"></div>
+  <div class="lb-panel" id="lbPanel" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div id="lbMedia"></div>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="이전 항목">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="다음 항목">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<script>
+/* =========================================================
+   콘텐츠 목록 — 여기만 고치면 사이트가 바뀝니다.
+   이미지: images/ 폴더에 넣고 image(원본)·thumb(작은 썸네일) 경로를 적어 주세요.
+   ========================================================= */
+const WEBTOONS = [
+  {
+    title: '사상체질 30초 자가진단',
+    tag: '사상체질',
+    date: '2026.12.14',
+    image: 'images/sasang-diagnosis.webp',
+    thumb: 'images/sasang-diagnosis-thumb.webp',
+    desc: '태양인·태음인·소양인·소음인 — 네 마리 사막여우로 보는 체질별 특징과 몸의 신호.',
+    alt: '사상체질 30초 자가진단 — 태양인, 태음인, 소양인, 소음인 사막여우 네 컷'
+  },
+  {
+    title: '사상체질로 보는 하루',
+    tag: '사상체질',
+    date: '2026.12.14',
+    image: 'images/sasang-daily.webp',
+    thumb: 'images/sasang-daily-thumb.webp',
+    desc: '직진 본능 태양인부터 따뜻한 게 최고인 소음인까지, 체질별 일상 네 장면.',
+    alt: '사상체질로 보는 하루 — 체질별 사막여우 네 컷'
+  },
+  {
+    title: '사상체질로 보는 AI 사용법',
+    tag: '사상체질 · AI',
+    date: '2026.12.14',
+    image: 'images/sasang-ai.webp',
+    thumb: 'images/sasang-ai-thumb.webp',
+    desc: '“10초 만에 다 뽑아와!”부터 “혹시 바쁘지 않으면…”까지, 체질별로 갈리는 AI 쓰는 법.',
+    alt: '사상체질로 보는 AI 사용법 — 체질별 사막여우 네 컷'
+  },
+  {
+    title: '사상체질로 보는 사랑',
+    tag: '사상체질 · 연애',
+    date: '2026.12.14',
+    image: 'images/sasang-love.webp',
+    thumb: 'images/sasang-love-thumb.webp',
+    desc: '밀당 없는 태양인, 말보다 행동인 태음인, 눈 마주치면 사랑인 소양인, 답장에 한 시간인 소음인.',
+    alt: '사상체질로 보는 사랑 — 체질별 사막여우 네 컷'
+  },
+  {
+    title: '논어 한 구절 — 말만 번지르르한 사람',
+    tag: '논어 · 글귀',
+    date: '2026.12.14',
+    image: 'images/analects.webp',
+    thumb: 'images/analects-thumb.webp',
+    desc: '2,500년 전 공자님 왈, 교언영색 선의인 — 말만 번지르르한 사람은 거르자.',
+    alt: '논어 한 구절 — 교언영색 선의인, 사막여우 네 컷'
+  },
+  {
+    title: '직장에서의 관계',
+    tag: '관계 · 직장',
+    date: '2026.12.14',
+    image: 'images/work-relationship.webp',
+    thumb: 'images/work-relationship-thumb.webp',
+    desc: '“제가 할게요”로 시작해 “왜 나만 남았지”로 끝나는 하루. 다음엔 거절 좀 할걸.',
+    alt: '직장에서의 관계 — 사막여우 네 컷'
+  },
+  {
+    title: '너를 잊어버리려는 하루',
+    tag: '감성',
+    date: '2026.12.14',
+    image: 'images/forget-fox.webp',
+    thumb: 'images/forget-fox-thumb.webp',
+    desc: '아침에도, 밥 먹다가도, 잠깐 또 생각났네. 잊어버리려는 하루의 여섯 장면.',
+    alt: '너를 잊어버리려는 하루 — 사막여우 여섯 컷'
+  }
+];
+
+/* url 에 주소를 넣으면 카드가 생깁니다. 비워두면 '샘플 자리'로 보입니다.
+   유튜브: https://www.youtube.com/shorts/영상ID  또는  https://youtu.be/영상ID
+   인스타: https://www.instagram.com/reel/코드/          */
+const VIDEOS = [
+  {
+    platform: 'youtube',
+    title: '유튜브 쇼츠',
+    tag: 'YouTube Shorts',
+    date: '',
+    url: '',
+    desc: '링크를 넣으면 세로 영상이 여기서 바로 재생됩니다.',
+    alt: '유튜브 쇼츠 샘플 자리'
+  },
+  {
+    platform: 'instagram',
+    title: '인스타 릴스',
+    tag: 'Instagram Reels',
+    date: '',
+    url: '',
+    desc: '릴스 주소를 넣으면 카드에서 바로 열립니다.',
+    alt: '인스타 릴스 샘플 자리'
+  }
+];
+
+const NOTES = [
+  {
+    title: '사상체질 30초 자가진단 요약',
+    tag: '건강 · 메모',
+    date: '2026.12.14',
+    excerpt: '태양인은 목·어깨, 태음인은 허리·배, 소양인은 가슴, 소음인은 아담한 체형. 네 체질의 특징을 한 장으로 정리.',
+    body: `
+      <p class="lead">웹툰으로 만든 사상체질 카드의 내용을 글로 옮겨 적었습니다. 재미로 보는 요약이니, 몸 상태가 신경 쓰이면 한의원 진료가 먼저입니다.</p>
+      <h3>태양인 — 목·어깨 발달, 하체는 슬림</h3>
+      <p>대범하고 직진하는 리더형. 창의적인 아이디어가 잘 나오고 결단이 빠릅니다. 대신 하체가 약해 무리하면 쉽게 지칩니다.</p>
+      <h3>태음인 — 허리·배가 튼튼한 골격</h3>
+      <p>참을성과 뚝심이 좋고 먹는 것에서 위안을 얻습니다. 땀을 잘 흘리면 개운해지고, 살이 붙기 쉬워 꾸준한 움직임이 약입니다.</p>
+      <h3>소양인 — 가슴이 넓고 하체는 날씬</h3>
+      <p>열이 많은 활동형. 성격이 급하고 사교적이며 말이 앞섭니다. 찬 음식이 잘 맞고, 열을 올리는 야식은 피하는 편이 좋습니다.</p>
+      <h3>소음인 — 아담한 체형, 손발이 참</h3>
+      <p>소심하고 꼼꼼하며 속이 깊습니다. 찬 음식과 찬 바람에 약하고 소화가 예민합니다. 따뜻한 음식과 충분한 휴식이 보약입니다.</p>
+      <p class="caveat">※ 재미로 보는 요약입니다. 체질 감별과 진단은 한의원에서 받는 것이 정확합니다.</p>
+    `
+  },
+  {
+    title: '감성 글귀 모음 · 논어',
+    tag: '글귀 · 논어',
+    date: '2026.12.14',
+    excerpt: '말만 번지르르한 사람은 거르자. 2,500년 전 문장이 지금도 딱 맞는 이유.',
+    body: `
+      <p class="lead">웹툰으로 그린 논어 구절을 원문과 함께 모았습니다. 짧게 읽고 오래 남는 문장들.</p>
+      <blockquote>
+        <p><strong>巧言令色, 鮮矣仁</strong></p>
+        <p>말만 번지르르한 사람은 거르자.</p>
+        <p class="src">논어 학이편(學而篇)</p>
+      </blockquote>
+      <blockquote>
+        <p><strong>知之爲知之, 不知爲不知, 是知也</strong></p>
+        <p>아는 것을 안다 하고, 모르는 것을 모른다 하는 것이 참된 앎이다.</p>
+        <p class="src">논어 위정편(爲政篇)</p>
+      </blockquote>
+      <blockquote>
+        <p><strong>三人行, 必有我師焉</strong></p>
+        <p>세 사람이 길을 가면 그중 반드시 내 스승이 있다.</p>
+        <p class="src">논어 술이편(述而篇)</p>
+      </blockquote>
+      <blockquote>
+        <p><strong>學而時習之, 不亦說乎</strong></p>
+        <p>배우고 때때로 익히면 또한 기쁘지 아니한가.</p>
+        <p class="src">논어 학이편(學而篇)</p>
+      </blockquote>
+    `
+  },
+  {
+    title: '직장에서 나를 지키는 세 줄',
+    tag: '관계 · 메모',
+    date: '2026.12.14',
+    excerpt: '“제가 할게요”가 어느새 내 몫이 되는 날. 좋은 사람이 되려다 나를 잃지 않기.',
+    body: `
+      <p class="lead">웹툰 카드에 담은 장면을 세 줄로 줄여 봤습니다.</p>
+      <ol>
+        <li><strong>“아, 네, 제가 할게요!”</strong> — 그 한마디로 시작한 일이 어느새 내 몫이 됩니다.</li>
+        <li><strong>“근데 왜 나만 남았지…”</strong> — 남들 다 퇴근한 사무실에 남은 건 착해서가 아니라, 거절을 미뤘기 때문입니다.</li>
+        <li><strong>“거절 좀 할걸 그랬어!”</strong> — 다음엔 한 박자 쉬고 대답하기. 바로 “네”가 나오는 습관을 하루씩 늦추는 것부터.</li>
+      </ol>
+      <p>모두에게 좋은 사람으로 남으려다, 정작 나에게는 한 번도 다정하지 못했다는 문장이 제일 오래 남습니다.</p>
+    `
+  }
+];
+
+/* ========================================================= */
+const ITEMS = [
+  ...WEBTOONS.map(v => ({ cat:'webtoon', type:'image', ...v })),
+  ...VIDEOS.map(v => ({ cat:'shorts', type:'video', ...v })),
+  ...NOTES.map(v => ({ cat:'note', type:'text', ...v }))
+];
+
+const grid    = document.getElementById('grid');
+const filters = document.getElementById('filters');
+const stats   = document.getElementById('stats');
+const videoTip= document.getElementById('videoTip');
+const lb      = document.getElementById('lb');
+const lbPanel = document.getElementById('lbPanel');
+const lbMedia = document.getElementById('lbMedia');
+const lbCap   = document.getElementById('lbCaption');
+const lbPrev  = document.getElementById('lbPrev');
+const lbNext  = document.getElementById('lbNext');
+const lbClose = document.getElementById('lbClose');
+
+const state = { filter:'all', list:[], index:0, lastFocus:null };
+const LABEL = { webtoon:'사막여우 웹툰', shorts:'쇼츠·영상', note:'자료·메모' };
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function ytId(url){
+  const m = String(url||'').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  return m ? m[1] : '';
+}
+function igInfo(url){
+  const m = String(url||'').match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/);
+  if(!m) return null;
+  return { kind:'reel', code:m[2] };
+}
+
+/* ---------- render ---------- */
+function cardHTML(item, i){
+  const idx = ITEMS.indexOf(item);
+  if(item.type === 'image'){
+    return `<article class="card" data-idx="${idx}" tabindex="0" role="button" aria-label="${esc(item.title)} 크게 보기">
+      <div class="thumb">
+        <img src="${esc(item.thumb)}" srcset="${esc(item.thumb)} 432w, ${esc(item.image)} 864w"
+             sizes="(max-width:760px) 45vw, 300px" alt="${esc(item.alt)}" loading="lazy" decoding="async" width="864" height="1152">
+      </div>
+      <div class="card-body">
+        <div class="meta"><p class="tag">${esc(item.tag)}</p><span class="cat">${LABEL[item.cat]}</span></div>
+        <h3>${esc(item.title)}</h3>
+        <p class="desc">${esc(item.desc)}</p>
+      </div>
+    </article>`;
+  }
+  if(item.type === 'video'){
+    const yt = ytId(item.url);
+    const empty = !item.url;
+    const cover = yt
+      ? `<img src="https://i.ytimg.com/vi/${esc(yt)}/oar2.jpg" alt="${esc(item.alt)}" loading="lazy" decoding="async"
+             onerror="this.style.display='none'">`
+      : '';
+    return `<article class="card card--video${empty ? ' card--empty' : ''}" data-idx="${idx}" tabindex="0" role="button"
+              aria-label="${esc(item.title)} ${empty ? '샘플 자리 안내 보기' : '재생'}">
+      <div class="thumb thumb--video">
+        <span class="badge">${LABEL[item.cat]}</span>
+        ${cover}
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+        ${empty ? `<span class="hint">샘플 자리 ${i === 1 ? '①' : '②'}<br>영상 링크를 넣어 주세요</span>` : ``}
+      </div>
+      <div class="card-body">
+        <div class="meta"><p class="tag">${esc(item.tag)}</p><span class="cat">${LABEL[item.cat]}</span></div>
+        <h3>${esc(item.title)}</h3>
+        <p class="desc">${esc(item.desc)}</p>
+      </div>
+    </article>`;
+  }
+  return `<article class="card card--note" data-idx="${idx}" tabindex="0" role="button" aria-label="${esc(item.title)} 읽기">
+    <div>
+      <div class="q" aria-hidden="true">“</div>
+      <p class="tag" style="margin-top:12px">${esc(item.tag)}</p>
+      <h3>${esc(item.title)}</h3>
+      <p class="desc">${esc(item.excerpt)}</p>
+    </div>
+    <span class="more">읽어보기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </span>
+  </article>`;
+}
+
+function render(){
+  state.list = ITEMS.filter(it => state.filter === 'all' || it.cat === state.filter);
+  grid.innerHTML = state.list.map(cardHTML).join('');
+  grid.classList.toggle('grid--narrow', state.filter === 'shorts');
+
+  // counts
+  const counts = { all: ITEMS.length, shorts:0, webtoon:0, note:0 };
+  ITEMS.forEach(it => counts[it.cat]++);
+  document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count]; });
+
+  // stats
+  stats.innerHTML = `
+    <span class="stat"><b>${counts.webtoon}</b> 사막여우 웹툰</span>
+    <span class="stat"><b>${counts.shorts}</b> 쇼츠·영상</span>
+    <span class="stat"><b>${counts.note}</b> 자료·메모</span>`;
+
+  videoTip.hidden = state.filter !== 'shorts';
+}
+
+/* ---------- filters ---------- */
+filters.addEventListener('click', e => {
+  const btn = e.target.closest('.chip');
+  if(!btn) return;
+  state.filter = btn.dataset.filter;
+  filters.querySelectorAll('.chip').forEach(c => {
+    const on = c === btn;
+    c.classList.toggle('is-active', on);
+    c.setAttribute('aria-pressed', String(on));
+  });
+  render();
+  // keep the filter row in view when switching below the fold
+  const head = document.querySelector('.site-head').offsetHeight;
+  const top = grid.getBoundingClientRect().top + window.scrollY - head - 12;
+  if(window.scrollY > top) window.scrollTo({ top, behavior:'smooth' });
+});
+
+/* ---------- lightbox ---------- */
+function openItem(idx){
+  const item = ITEMS[idx];
+  state.index = idx;
+  state.lastFocus = document.activeElement;
+  const pos = state.list.indexOf(item);
+  const total = state.list.length;
+
+  lbMedia.className = 'lb-media';
+  lbMedia.style.display = '';
+  lbCap.innerHTML = '';
+  lbPanel.classList.remove('lb-panel--note');
+
+  if(item.type === 'image'){
+    lbMedia.innerHTML = `<img src="${esc(item.image)}" alt="${esc(item.alt)}">`;
+    lbCap.innerHTML = `
+      <div class="lb-meta"><span>${esc(item.tag)}</span>${item.date ? `<span class="sep">·</span><span>${esc(item.date)}</span>` : ''}${total > 1 ? `<span class="sep">·</span><span>${pos+1} / ${total}</span>` : ''}</div>
+      <h2 id="lbTitle">${esc(item.title)}</h2>
+      <p>${esc(item.desc)}</p>
+      <a class="lb-dl" href="${esc(item.image)}" download>원본 저장
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      </a>`;
+  } else if(item.type === 'video'){
+    const yt = ytId(item.url);
+    const ig = igInfo(item.url);
+    if(yt){
+      lbMedia.className = 'lb-media lb-media--video';
+      lbMedia.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(yt)}?autoplay=1&playsinline=1&rel=0" title="${esc(item.title)}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      lbCap.innerHTML = `<div class="lb-meta"><span>${esc(item.tag)}</span><span class="sep">·</span><span>${pos+1} / ${total}</span></div>
+        <h2 id="lbTitle">${esc(item.title)}</h2><p>${esc(item.desc)}</p>
+        <a class="lb-dl" href="${esc(item.url)}" target="_blank" rel="noopener">유튜브에서 보기</a>`;
+    } else if(ig){
+      lbMedia.className = 'lb-media lb-media--video';
+      lbMedia.innerHTML = `<iframe src="https://www.instagram.com/${ig.kind}/${esc(ig.code)}/embed/" title="${esc(item.title)}"
+        allowtransparency="true" allowfullscreen></iframe>`;
+      lbCap.innerHTML = `<div class="lb-meta"><span>${esc(item.tag)}</span><span class="sep">·</span><span>${pos+1} / ${total}</span></div>
+        <h2 id="lbTitle">${esc(item.title)}</h2><p>${esc(item.desc)}</p>
+        <a class="lb-dl" href="${esc(item.url)}" target="_blank" rel="noopener">인스타그램에서 보기</a>`;
+    } else {
+      lbPanel.classList.add('lb-panel--note');
+      lbMedia.innerHTML = '';
+      lbMedia.style.display = 'none';
+      lbCap.innerHTML = `<div class="vid-guide">
+        <p class="eyebrow">샘플 자리</p>
+        <h2 id="lbTitle">${esc(item.title)} — 아직 링크가 없습니다</h2>
+        <p>이 칸은 영상 카드가 어떻게 보이는지 보여주는 자리입니다. <code>index.html</code> 아래쪽 <code>VIDEOS</code> 목록에 주소를 넣으면 이 카드가 실제 영상으로 바뀝니다.</p>
+        <pre><code>{
+  platform: 'youtube',
+  title: '유튜브 쇼츠',
+  url: 'https://www.youtube.com/shorts/영상ID'
+}</code></pre>
+        <p>유튜브 쇼츠·일반 영상, 인스타 릴스 모두 주소를 그대로 붙이면 됩니다. 유튜브는 세로 썸네일과 재생 버튼이 자동으로 붙습니다.</p>
+      </div>`;
+    }
+  } else {
+    lbPanel.classList.add('lb-panel--note');
+    lbMedia.innerHTML = '';
+    lbMedia.style.display = 'none';
+    lbCap.innerHTML = `<div class="note-sheet">
+      <p class="eyebrow">${esc(item.tag)}</p>
+      <h2 id="lbTitle">${esc(item.title)}</h2>
+      ${item.body}
+      <button class="done" type="button" data-close="1">닫기</button>
+    </div>`;
+  }
+
+  if(item.type === 'image' || (item.type === 'video' && item.url)){
+    lbMedia.style.display = '';
+  }
+
+  lb.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const nav = total > 1;
+  lbPrev.hidden = !nav; lbNext.hidden = !nav;
+  lbPrev.style.display = nav ? '' : 'none';
+  lbNext.style.display = nav ? '' : 'none';
+  lbClose.focus({ preventScroll:true });
+}
+
+function closeLb(){
+  lb.hidden = true;
+  lbMedia.innerHTML = '';
+  lbCap.innerHTML = '';
+  lbMedia.style.display = '';
+  document.body.style.overflow = '';
+  if(state.lastFocus && state.lastFocus.focus) state.lastFocus.focus({ preventScroll:true });
+}
+
+function move(step){
+  if(state.list.length < 2) return;
+  const pos = state.list.indexOf(ITEMS[state.index]);
+  const next = state.list[(pos + step + state.list.length) % state.list.length];
+  openItem(ITEMS.indexOf(next));
+}
+
+grid.addEventListener('click', e => {
+  const card = e.target.closest('[data-idx]');
+  if(card) openItem(Number(card.dataset.idx));
+});
+grid.addEventListener('keydown', e => {
+  if((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-idx]')){
+    e.preventDefault();
+    openItem(Number(e.target.dataset.idx));
+  }
+});
+lbClose.addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if(e.target.dataset.close) closeLb(); });
+lbCap.addEventListener('click', e => { if(e.target.dataset.close) closeLb(); });
+lbPrev.addEventListener('click', () => move(-1));
+lbNext.addEventListener('click', () => move(1));
+document.addEventListener('keydown', e => {
+  if(lb.hidden) return;
+  if(e.key === 'Escape') closeLb();
+  else if(e.key === 'ArrowLeft') move(-1);
+  else if(e.key === 'ArrowRight') move(1);
+});
+
+// swipe on touch devices
+let tx = 0, ty = 0;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive:true });
+lb.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx > 0 ? -1 : 1);
+}, { passive:true });
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+function applyTheme(t){
+  root.dataset.theme = t;
+  metaTheme.setAttribute('content', t === 'dark' ? '#121010' : '#f7f2ea');
+  try { localStorage.setItem('rikki-theme', t); } catch(e){}
+}
+let saved = null;
+try { saved = localStorage.getItem('rikki-theme'); } catch(e){}
+applyTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+themeBtn.addEventListener('click', () => {
+  applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+render();
+</script>
+</body>
+</html>
