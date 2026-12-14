@@ -8,6 +8,16 @@
 const WEBTOONS = [
   {
     topic: 'emotion',
+    title: '엄마 전화가 무서운 진짜 이유',
+    tag: '감성',
+    date: '2026.12.15',
+    image: 'images/mom-call.webp',
+    thumb: 'images/mom-call-thumb.webp',
+    desc: '무서운 건 잔소리가 아니라 실망시킬까 봐였어. 그래도 오늘은 전화 받아, 목소리만 들어도 엄마는 안심하니까.',
+    alt: '엄마 전화가 무서운 진짜 이유 — 사막여우 네 컷'
+  },
+  {
+    topic: 'emotion',
     title: '오늘은 내 속도를 믿어볼래',
     tag: '감성',
     date: '2026.12.14',
@@ -89,6 +99,16 @@ const WEBTOONS = [
 ];
 
 const VIDEOS = [
+  {
+    topic: 'emotion',
+    title: '엄마 전화가 무서운 진짜 이유',
+    tag: '사막여우 쇼츠 · 감성',
+    date: '2026.12.15',
+    file: 'videos/mom-call.mp4',
+    thumb: 'images/video4_thumb.jpg',
+    desc: '밤 10시, 엄마 전화벨에 심장이 먼저 뛰는 이유. 그래도 목소리만 들어도 엄마는 안심하니까요.',
+    alt: '엄마 전화가 무서운 진짜 이유 사막여우 쇼츠'
+  },
   {
     topic: 'emotion',
     title: '축하하면서도 마음이 작아질 때',
