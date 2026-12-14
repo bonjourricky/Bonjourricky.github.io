@@ -7,6 +7,16 @@
 
 const WEBTOONS = [
   {
+    topic: 'emotion',
+    title: '오늘은 내 속도를 믿어볼래',
+    tag: '감성',
+    date: '2026.12.14',
+    image: 'images/my-pace.webp',
+    thumb: 'images/my-pace-thumb.webp',
+    desc: '남 좋은 소식 들으면 축하하면서도 작아지는 마음. 비교는 남을 이기는 게 아니라 나를 잃는 일이야.',
+    alt: '오늘은 내 속도를 믿어볼래 — 비교와 나만의 속도에 관한 사막여우 네 컷'
+  },
+  {
     topic: 'sasang',
     title: '사상체질 30초 자가진단',
     tag: '사상체질',
