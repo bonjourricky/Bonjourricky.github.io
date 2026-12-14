@@ -2,6 +2,13 @@
 
 `리키.홈페이지.한국`에 올릴 개인 아카이브입니다. 서버도, 설치 프로그램도 필요 없는 **정적 페이지**라서 이 폴더를 그대로 GitHub Pages에 올리면 바로 열립니다.
 
+## 지금 배포된 곳
+
+- 라이브 주소: **https://bonjourricky.github.io/**
+- 저장소: https://github.com/bonjourricky/Bonjourricky.github.io (Public)
+- 배포 방식: `main` 브랜치 루트를 GitHub Pages가 그대로 게시합니다. `main`에 커밋을 푸시하면 1~2분 뒤 사이트에 반영됩니다.
+- 주소가 `bonjourricky.github.io`인 이유: 저장소 이름이 `<아이디>.github.io`이면 그 저장소가 곧 루트 사이트가 됩니다. (2026-12-14 첫 배포)
+
 ## 폴더 구성
 
 ```
