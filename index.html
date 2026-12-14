@@ -262,6 +262,13 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
       <button class="chip" type="button" data-filter="webtoon" aria-pressed="false">사막여우 웹툰 <span class="n" data-count="webtoon">0</span></button>
       <button class="chip" type="button" data-filter="note" aria-pressed="false">자료·메모 <span class="n" data-count="note">0</span></button>
     </div>
+    <div class="wrap" id="topicFilters" style="margin-top:8px">
+      <button class="chip is-active" type="button" data-topic="all" aria-pressed="true">모든 주제 <span class="n" data-tcount="all">0</span></button>
+      <button class="chip" type="button" data-topic="sasang" aria-pressed="false">사상체질 <span class="n" data-tcount="sasang">0</span></button>
+      <button class="chip" type="button" data-topic="relationship" aria-pressed="false">인간관계 <span class="n" data-tcount="relationship">0</span></button>
+      <button class="chip" type="button" data-topic="analects" aria-pressed="false">논어 <span class="n" data-tcount="analects">0</span></button>
+      <button class="chip" type="button" data-topic="emotion" aria-pressed="false">감성 <span class="n" data-tcount="emotion">0</span></button>
+    </div>
   </nav>
 </header>
 
@@ -278,7 +285,7 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
   <div class="wrap">
     <div class="tip" id="videoTip" hidden>
       <span class="dot" aria-hidden="true"></span>
-      <p style="margin:0"><strong>영상은 링크만 붙이면 카드가 됩니다.</strong> <code>index.html</code> 아래쪽 <code>VIDEOS</code> 목록에 유튜브 쇼츠·인스타 릴스 주소를 넣으면 썸네일과 재생 버튼이 자동으로 붙습니다. 지금 보이는 두 칸은 링크를 넣기 전의 <strong>샘플 자리</strong>입니다.</p>
+      <p style="margin:0"><strong>업로드된 쇼츠 영상은 바로 재생됩니다.</strong> 카드를 누르면 전체 화면 플레이어가 열리고, 우측 하단 버튼으로 영상 파일 다운로드도 할 수 있어요.</p>
     </div>
     <section class="grid" id="grid" aria-label="아카이브 목록"></section>
     <noscript><p style="padding:0 0 60px;color:var(--ink-2)">이 페이지는 자바스크립트로 목록을 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
@@ -316,6 +323,7 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
    ========================================================= */
 const WEBTOONS = [
   {
+    topic: 'sasang',
     title: '사상체질 30초 자가진단',
     tag: '사상체질',
     date: '2026.12.14',
@@ -325,6 +333,7 @@ const WEBTOONS = [
     alt: '사상체질 30초 자가진단 — 태양인, 태음인, 소양인, 소음인 사막여우 네 컷'
   },
   {
+    topic: 'sasang',
     title: '사상체질로 보는 하루',
     tag: '사상체질',
     date: '2026.12.14',
@@ -334,6 +343,7 @@ const WEBTOONS = [
     alt: '사상체질로 보는 하루 — 체질별 사막여우 네 컷'
   },
   {
+    topic: 'sasang',
     title: '사상체질로 보는 AI 사용법',
     tag: '사상체질 · AI',
     date: '2026.12.14',
@@ -343,6 +353,7 @@ const WEBTOONS = [
     alt: '사상체질로 보는 AI 사용법 — 체질별 사막여우 네 컷'
   },
   {
+    topic: 'sasang',
     title: '사상체질로 보는 사랑',
     tag: '사상체질 · 연애',
     date: '2026.12.14',
@@ -352,6 +363,7 @@ const WEBTOONS = [
     alt: '사상체질로 보는 사랑 — 체질별 사막여우 네 컷'
   },
   {
+    topic: 'analects',
     title: '논어 한 구절 — 말만 번지르르한 사람',
     tag: '논어 · 글귀',
     date: '2026.12.14',
@@ -361,6 +373,7 @@ const WEBTOONS = [
     alt: '논어 한 구절 — 교언영색 선의인, 사막여우 네 컷'
   },
   {
+    topic: 'relationship',
     title: '직장에서의 관계',
     tag: '관계 · 직장',
     date: '2026.12.14',
@@ -370,6 +383,7 @@ const WEBTOONS = [
     alt: '직장에서의 관계 — 사막여우 네 컷'
   },
   {
+    topic: 'emotion',
     title: '너를 잊어버리려는 하루',
     tag: '감성',
     date: '2026.12.14',
@@ -382,6 +396,7 @@ const WEBTOONS = [
 
 const VIDEOS = [
   {
+    topic: 'relationship',
     title: '거절을 못 하면 생기는 일',
     tag: '사막여우 쇼츠',
     date: '2026.12.14',
@@ -391,6 +406,7 @@ const VIDEOS = [
     alt: '거절을 못 하면 생기는 일 쇼츠 영상'
   },
   {
+    topic: 'relationship',
     title: '내 말에만 답이 없을 때',
     tag: '사막여우 쇼츠',
     date: '2026.12.14',
@@ -403,6 +419,7 @@ const VIDEOS = [
 
 const NOTES = [
   {
+    topic: 'sasang',
     title: '사상체질 30초 자가진단 요약',
     tag: '건강 · 메모',
     date: '2026.12.14',
@@ -421,6 +438,7 @@ const NOTES = [
     `
   },
   {
+    topic: 'analects',
     title: '감성 글귀 모음 · 논어',
     tag: '글귀 · 논어',
     date: '2026.12.14',
@@ -450,6 +468,7 @@ const NOTES = [
     `
   },
   {
+    topic: 'relationship',
     title: '직장에서 나를 지키는 세 줄',
     tag: '관계 · 메모',
     date: '2026.12.14',
@@ -485,7 +504,8 @@ const lbPrev  = document.getElementById('lbPrev');
 const lbNext  = document.getElementById('lbNext');
 const lbClose = document.getElementById('lbClose');
 
-const state = { filter:'all', list:[], index:0, lastFocus:null };
+const topicFilters = document.getElementById('topicFilters');
+const state = { filter:'all', topic:'all', list:[], index:0, lastFocus:null };
 const LABEL = { webtoon:'사막여우 웹툰', shorts:'쇼츠·영상', note:'자료·메모' };
 
 /* ---------- helpers ---------- */
@@ -552,14 +572,28 @@ function cardHTML(item, i){
 }
 
 function render(){
-  state.list = ITEMS.filter(it => state.filter === 'all' || it.cat === state.filter);
+  state.list = ITEMS.filter(it => (state.filter === 'all' || it.cat === state.filter) && (state.topic === 'all' || it.topic === state.topic));
   grid.innerHTML = state.list.map(cardHTML).join('');
   grid.classList.toggle('grid--narrow', state.filter === 'shorts');
 
-  // counts
-  const counts = { all: ITEMS.length, shorts:0, webtoon:0, note:0 };
-  ITEMS.forEach(it => counts[it.cat]++);
+  // counts (category counts reflect active topic; topic counts reflect active category)
+  const counts = { all: 0, shorts:0, webtoon:0, note:0 };
+  ITEMS.forEach(it => {
+    if(state.topic === 'all' || it.topic === state.topic){
+      counts.all++;
+      counts[it.cat]++;
+    }
+  });
   document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count]; });
+
+  const tcounts = { all: 0, sasang:0, relationship:0, analects:0, emotion:0 };
+  ITEMS.forEach(it => {
+    if(state.filter === 'all' || it.cat === state.filter){
+      tcounts.all++;
+      if(it.topic) tcounts[it.topic] = (tcounts[it.topic] || 0) + 1;
+    }
+  });
+  document.querySelectorAll('[data-tcount]').forEach(el => { el.textContent = tcounts[el.dataset.tcount] || 0; });
 
   // stats
   stats.innerHTML = `
@@ -581,7 +615,21 @@ filters.addEventListener('click', e => {
     c.setAttribute('aria-pressed', String(on));
   });
   render();
-  // keep the filter row in view when switching below the fold
+  const head = document.querySelector('.site-head').offsetHeight;
+  const top = grid.getBoundingClientRect().top + window.scrollY - head - 12;
+  if(window.scrollY > top) window.scrollTo({ top, behavior:'smooth' });
+});
+
+topicFilters.addEventListener('click', e => {
+  const btn = e.target.closest('.chip');
+  if(!btn) return;
+  state.topic = btn.dataset.topic;
+  topicFilters.querySelectorAll('.chip').forEach(c => {
+    const on = c === btn;
+    c.classList.toggle('is-active', on);
+    c.setAttribute('aria-pressed', String(on));
+  });
+  render();
   const head = document.querySelector('.site-head').offsetHeight;
   const top = grid.getBoundingClientRect().top + window.scrollY - head - 12;
   if(window.scrollY > top) window.scrollTo({ top, behavior:'smooth' });
