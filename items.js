@@ -8,6 +8,16 @@
 const WEBTOONS = [
   {
     topic: 'emotion',
+    title: '자기 전 후회만 떠오르는 이유',
+    tag: '인지심리 · 감성',
+    date: '2026.12.16',
+    image: 'images/zeigarnik.webp',
+    thumb: 'images/zeigarnik-thumb.webp',
+    desc: '뇌는 끝낸 일보다 아쉬움이 남은 일을 오래 붙잡는대요. 자이가르닉 효과, 미완성인 채로 두어도 오늘은 충분해요.',
+    alt: '자기 전 후회만 떠오르는 이유 — 사막여우 네 컷'
+  },
+  {
+    topic: 'emotion',
     title: '먼저 고맙다고 말하면 생기는 일',
     tag: '감성',
     date: '2026.12.15',
@@ -109,6 +119,16 @@ const WEBTOONS = [
 ];
 
 const VIDEOS = [
+  {
+    topic: 'emotion',
+    title: '자기 전 후회만 떠오르는 이유',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.16',
+    file: 'videos/zeigarnik.mp4',
+    thumb: 'images/video6_thumb.jpg',
+    desc: '뇌는 끝낸 일보다 아쉬움이 남은 일을 오래 붙잡는대요. 자이가르닉 효과, 미완성인 채로 두어도 오늘은 충분해요.',
+    alt: '자기 전 후회만 떠오르는 이유 사막여우 쇼츠'
+  },
   {
     topic: 'emotion',
     title: '먼저 고맙다고 말하면 생기는 일',
