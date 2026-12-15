@@ -1,7 +1,7 @@
 {
   "name": "리키의 아카이브",
   "short_name": "리키",
-  "description": "사막여우 리키의 하루 — 웹툰과 쇼츠 영상 아카이브",
+  "description": "사막여우 리키의 하루 — 쇼츠 영상과 글귀·자료 아카이브",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f7f2ea",
