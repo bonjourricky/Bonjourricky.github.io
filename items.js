@@ -8,6 +8,16 @@
 const WEBTOONS = [
   {
     topic: 'emotion',
+    title: '먼저 고맙다고 말하면 생기는 일',
+    tag: '감성',
+    date: '2026.12.15',
+    image: 'images/gratitude.webp',
+    thumb: 'images/gratitude-thumb.webp',
+    desc: '당연한 줄 알았던 배려, 오늘은 먼저 말해볼래. “고마워, 네 덕분이야.” 말 한마디에 마음이 따뜻해져.',
+    alt: '먼저 고맙다고 말하면 생기는 일 — 사막여우 네 컷'
+  },
+  {
+    topic: 'emotion',
     title: '엄마 전화가 무서운 진짜 이유',
     tag: '감성',
     date: '2026.12.15',
@@ -99,6 +109,16 @@ const WEBTOONS = [
 ];
 
 const VIDEOS = [
+  {
+    topic: 'emotion',
+    title: '먼저 고맙다고 말하면 생기는 일',
+    tag: '사막여우 쇼츠 · 감성',
+    date: '2026.12.15',
+    file: 'videos/gratitude.mp4',
+    thumb: 'images/video5_thumb.jpg',
+    desc: '고마운 마음을 말로 못 꺼내는 사막여우. 먼저 “고마워, 네 덕분이야”라고 말했을 때 생기는 일.',
+    alt: '먼저 고맙다고 말하면 생기는 일 사막여우 쇼츠'
+  },
   {
     topic: 'emotion',
     title: '엄마 전화가 무서운 진짜 이유',
