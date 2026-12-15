@@ -121,6 +121,16 @@ const WEBTOONS = [
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '믿고 싶은 것만 보이는 이유',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.16',
+    file: 'videos/confirmation-bias.mp4',
+    thumb: 'images/video7_thumb.jpg',
+    desc: '왜 내 말만 안 들리는 것 같을까요? 우리 뇌는 믿고 싶은 것만 골라 본대요. (확증 편향 · 30초)',
+    alt: '믿고 싶은 것만 보이는 이유 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '자기 전 후회만 떠오르는 이유',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.16',
