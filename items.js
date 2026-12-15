@@ -1,122 +1,14 @@
 /* =========================================================
    📌 리키의 아카이브 콘텐츠 목록 (여기만 수정하시면 됩니다!)
    - 웹 에디터(github.dev)에서 이 파일만 고치고 저장(Commit)하세요.
-   - 이미지 파일은 images/ 폴더에, 영상 파일은 videos/ 폴더에 넣으시면 됩니다.
+   - 영상 파일은 videos/ 폴더에, 썸네일은 images/ 폴더에 넣으시면 됩니다.
+   - 2026-12-16: 홈페이지를 영상 전용으로 정리했습니다. 웹툰 이미지(WEBTOONS)는
+     비워 두었고, 나중에 다시 넣고 싶으면 아래 WEBTOONS 배열에 항목을 추가하면 됩니다.
    - topic 값: 'sasang'(사상체질), 'relationship'(인간관계), 'analects'(논어), 'emotion'(감성)
    ========================================================= */
 
-const WEBTOONS = [
-  {
-    topic: 'emotion',
-    title: '자기 전 후회만 떠오르는 이유',
-    tag: '인지심리 · 감성',
-    date: '2026.12.16',
-    image: 'images/zeigarnik.webp',
-    thumb: 'images/zeigarnik-thumb.webp',
-    desc: '뇌는 끝낸 일보다 아쉬움이 남은 일을 오래 붙잡는대요. 자이가르닉 효과, 미완성인 채로 두어도 오늘은 충분해요.',
-    alt: '자기 전 후회만 떠오르는 이유 — 사막여우 네 컷'
-  },
-  {
-    topic: 'emotion',
-    title: '먼저 고맙다고 말하면 생기는 일',
-    tag: '감성',
-    date: '2026.12.15',
-    image: 'images/gratitude.webp',
-    thumb: 'images/gratitude-thumb.webp',
-    desc: '당연한 줄 알았던 배려, 오늘은 먼저 말해볼래. “고마워, 네 덕분이야.” 말 한마디에 마음이 따뜻해져.',
-    alt: '먼저 고맙다고 말하면 생기는 일 — 사막여우 네 컷'
-  },
-  {
-    topic: 'emotion',
-    title: '엄마 전화가 무서운 진짜 이유',
-    tag: '감성',
-    date: '2026.12.15',
-    image: 'images/mom-call.webp',
-    thumb: 'images/mom-call-thumb.webp',
-    desc: '무서운 건 잔소리가 아니라 실망시킬까 봐였어. 그래도 오늘은 전화 받아, 목소리만 들어도 엄마는 안심하니까.',
-    alt: '엄마 전화가 무서운 진짜 이유 — 사막여우 네 컷'
-  },
-  {
-    topic: 'emotion',
-    title: '오늘은 내 속도를 믿어볼래',
-    tag: '감성',
-    date: '2026.12.14',
-    image: 'images/my-pace.webp',
-    thumb: 'images/my-pace-thumb.webp',
-    desc: '남 좋은 소식 들으면 축하하면서도 작아지는 마음. 비교는 남을 이기는 게 아니라 나를 잃는 일이야.',
-    alt: '오늘은 내 속도를 믿어볼래 — 비교와 나만의 속도에 관한 사막여우 네 컷'
-  },
-  {
-    topic: 'sasang',
-    title: '사상체질 30초 자가진단',
-    tag: '사상체질',
-    date: '2026.12.14',
-    image: 'images/sasang-diagnosis.webp',
-    thumb: 'images/sasang-diagnosis-thumb.webp',
-    desc: '태양인·태음인·소양인·소음인 — 네 마리 사막여우로 보는 체질별 특징과 몸의 신호.',
-    alt: '사상체질 30초 자가진단 — 태양인, 태음인, 소양인, 소음인 사막여우 네 컷'
-  },
-  {
-    topic: 'sasang',
-    title: '사상체질로 보는 하루',
-    tag: '사상체질',
-    date: '2026.12.14',
-    image: 'images/sasang-daily.webp',
-    thumb: 'images/sasang-daily-thumb.webp',
-    desc: '직진 본능 태양인부터 따뜻한 게 최고인 소음인까지, 체질별 일상 네 장면.',
-    alt: '사상체질로 보는 하루 — 체질별 사막여우 네 컷'
-  },
-  {
-    topic: 'sasang',
-    title: '사상체질로 보는 AI 사용법',
-    tag: '사상체질 · AI',
-    date: '2026.12.14',
-    image: 'images/sasang-ai.webp',
-    thumb: 'images/sasang-ai-thumb.webp',
-    desc: '“10초 만에 다 뽑아와!”부터 “혹시 바쁘지 않으면…”까지, 체질별로 갈리는 AI 쓰는 법.',
-    alt: '사상체질로 보는 AI 사용법 — 체질별 사막여우 네 컷'
-  },
-  {
-    topic: 'sasang',
-    title: '사상체질로 보는 사랑',
-    tag: '사상체질 · 연애',
-    date: '2026.12.14',
-    image: 'images/sasang-love.webp',
-    thumb: 'images/sasang-love-thumb.webp',
-    desc: '밀당 없는 태양인, 말보다 행동인 태음인, 눈 마주치면 사랑인 소양인, 답장에 한 시간인 소음인.',
-    alt: '사상체질로 보는 사랑 — 체질별 사막여우 네 컷'
-  },
-  {
-    topic: 'analects',
-    title: '논어 한 구절 — 말만 번지르르한 사람',
-    tag: '논어 · 글귀',
-    date: '2026.12.14',
-    image: 'images/analects.webp',
-    thumb: 'images/analects-thumb.webp',
-    desc: '2,500년 전 공자님 왈, 교언영색 선의인 — 말만 번지르르한 사람은 거르자.',
-    alt: '논어 한 구절 — 교언영색 선의인, 사막여우 네 컷'
-  },
-  {
-    topic: 'relationship',
-    title: '직장에서의 관계',
-    tag: '관계 · 직장',
-    date: '2026.12.14',
-    image: 'images/work-relationship.webp',
-    thumb: 'images/work-relationship-thumb.webp',
-    desc: '“제가 할게요”로 시작해 “왜 나만 남았지”로 끝나는 하루. 다음엔 거절 좀 할걸.',
-    alt: '직장에서의 관계 — 사막여우 네 컷'
-  },
-  {
-    topic: 'emotion',
-    title: '너를 잊어버리려는 하루',
-    tag: '감성',
-    date: '2026.12.14',
-    image: 'images/forget-fox.webp',
-    thumb: 'images/forget-fox-thumb.webp',
-    desc: '아침에도, 밥 먹다가도, 잠깐 또 생각났네. 잊어버리려는 하루의 여섯 장면.',
-    alt: '너를 잊어버리려는 하루 — 사막여우 여섯 컷'
-  }
-];
+/* 이미지 웹툰 — 영상 전용 정리로 비움 (다시 쓰려면 여기에 항목 추가) */
+const WEBTOONS = [];
 
 const VIDEOS = [
   {

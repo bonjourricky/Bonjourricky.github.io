@@ -12,10 +12,10 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>리키의 아카이브 (리키.홈페이지.한국)</title>
-<meta name="description" content="쇼츠와 사막여우 웹툰, 글귀와 자료를 한곳에 모아두는 리키의 개인 아카이브.">
+<meta name="description" content="사막여우 쇼츠 영상과 글귀·자료를 한곳에 모아두는 리키의 개인 아카이브.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="리키의 아카이브 (리키.홈페이지.한국)">
-<meta property="og:description" content="쇼츠와 사막여우 웹툰, 글귀와 자료를 한곳에 모아두는 리키의 개인 아카이브.">
+<meta property="og:description" content="사막여우 쇼츠 영상과 글귀·자료를 한곳에 모아두는 리키의 개인 아카이브.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
@@ -285,7 +285,6 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
     <div class="wrap" id="filters">
       <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="n" data-count="all">0</span></button>
       <button class="chip" type="button" data-filter="shorts" aria-pressed="false">영상 <span class="n" data-count="shorts">0</span></button>
-      <button class="chip" type="button" data-filter="webtoon" aria-pressed="false">이미지 <span class="n" data-count="webtoon">0</span></button>
       <button class="chip" type="button" data-filter="note" aria-pressed="false">자료·메모 <span class="n" data-count="note">0</span></button>
     </div>
     <div class="wrap subfilters" id="topicFilters">
@@ -304,7 +303,7 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
     <div class="hero">
       <p class="eyebrow">Personal Archive</p>
       <h1>리키의 아카이브</h1>
-      <p>쇼츠와 사막여우 웹툰, 그리고 지나가며 적어 둔 글귀와 자료. 흩어지지 않게 한곳에 모아두는 개인 아카이브입니다.</p>
+      <p>사막여우 쇼츠 영상과, 지나가며 적어 둔 글귀와 자료. 흩어지지 않게 한곳에 모아두는 개인 아카이브입니다.</p>
       <div class="stats" id="stats"></div>
     </div>
   </section>
@@ -322,7 +321,7 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
 <footer class="site-foot">
   <div class="wrap">
     <span>© 2026 <strong>리키</strong> · 리키.홈페이지.한국</span>
-    <span>사막여우 웹툰과 글귀를 모으는 개인 아카이브</span>
+    <span>사막여우 쇼츠와 글귀를 모으는 개인 아카이브</span>
   </div>
 </footer>
 
@@ -464,7 +463,6 @@ function render(){
   // stats
   stats.innerHTML = `
     <span class="stat"><b>${counts.shorts}</b> 영상</span>
-    <span class="stat"><b>${counts.webtoon}</b> 이미지</span>
     <span class="stat"><b>${counts.note}</b> 자료·메모</span>`;
 
   videoTip.hidden = state.filter !== 'shorts';
