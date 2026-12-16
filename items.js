@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '하루가 나빴던 건 마지막 때문일지도 몰라',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.17',
+    file: 'videos/peak-end.mp4',
+    thumb: 'images/video10_thumb.jpg',
+    desc: '기억은 하루 전체를 찍지 않아요. 가장 강렬한 순간과 마지막 장면으로 하루를 판단하는 피크엔드 법칙. (약 33초)',
+    alt: '하루가 나빴던 건 마지막 때문일지도 몰라 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '자주 보면 왜 정이 들까?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.16',
