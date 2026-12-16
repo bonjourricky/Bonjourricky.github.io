@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '왜 칭찬보다 비난이 오래 남을까?',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.16',
+    file: 'videos/negativity-bias.mp4',
+    thumb: 'images/video8_thumb.jpg',
+    desc: '칭찬 열 개보다 아픈 말 하나가 더 오래 남는 이유. 우리 뇌의 부정성 편향 이야기예요. (30초)',
+    alt: '왜 칭찬보다 비난이 오래 남을까 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '믿고 싶은 것만 보이는 이유',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.16',
