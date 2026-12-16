@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '자주 보면 왜 정이 들까?',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.17',
+    file: 'videos/mere-exposure.mp4',
+    thumb: 'images/video9_thumb.jpg',
+    desc: '익숙함이 만드는 마음 1/3 · 단순 노출 효과 — 처음엔 별로였던 노래도 자주 보면 정이 들어요. (약 33초)',
+    alt: '자주 보면 왜 정이 들까 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '왜 칭찬보다 비난이 오래 남을까?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.16',
