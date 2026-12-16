@@ -16,10 +16,10 @@ website/
 ├─ index.html          ← 페이지 전체 (디자인 + 화면 동작)
 ├─ items.js            ← 콘텐츠 목록 (영상·자료·메모)
 ├─ images/             ← 표지·앱 아이콘·영상 카드 썸네일만 남아 있습니다
-│  ├─ cover.jpg                    (첫 장 표지)
+│  ├─ cover-poster.jpg             (첫 장 영상 표지·첫 프레임 포스터)
 │  ├─ app-icon-192.png, app-icon-512.png
 │  └─ video1_thumb.jpg ~ video7_thumb.jpg  (영상 카드 썸네일)
-├─ videos/             ← 쇼츠 영상 파일(.mp4) 7편
+├─ videos/             ← 쇼츠 영상 파일(.mp4)과 첫 장 오프닝 영상(signature-intro.mp4)
 ├─ favicon.ico, manifest.json
 └─ README.md           ← 이 문서
 ```
@@ -111,6 +111,7 @@ website/
 
 ## 참고
 
+- 첫 화면 표지: 시그니처 오프닝 영상(`videos/signature-intro.mp4`, 9:16·1.5초)이 자동 반복 재생됩니다. 영상이 뜨기 전에는 `images/cover-poster.jpg` 포스터가 보이고, 표지를 누르면 아카이브로 들어갑니다.
 - 다크·라이트 테마: 오른쪽 위 해·달 버튼. 마지막 선택은 그 브라우저에 기억됩니다.
 - 카테고리 필터, 영상·메모 라이트박스(키보드 ←/→/Esc, 모바일은 좌우로 밀기) 모두 자바스크립트가 켜져 있어야 동작합니다.
 - 나중에 도메인을 바꾸면 `index.html`의 제목·설명·헤더의 `리키.홈페이지.한국` 부분만 바꾸면 됩니다.
