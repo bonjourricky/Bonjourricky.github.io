@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '수백 명 소리 속에서 내 이름만 들린 이유',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.18',
+    file: 'videos/cocktail-party.mp4',
+    thumb: 'images/video14_thumb.jpg',
+    desc: '시끄러운 대합실에서도 내 이름만 또렷이 들리는 순간, 뇌가 소음은 거르고 중요한 소리만 골라 듣는 칵테일파티 효과. (약 34초)',
+    alt: '수백 명 소리 속에서 내 이름만 들린 이유 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '다들 나만 보는 것 같은 이유',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.18',
