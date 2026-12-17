@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '왜 맨날 시간이 모자랄까?',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.17',
+    file: 'videos/planning-fallacy.mp4',
+    thumb: 'images/video12_thumb.jpg',
+    desc: '10분이면 된다던 포장이 왜 한 시간 걸렸을까요? 뇌가 방해 없는 세상의 시간만 계산하는 계획 오류 이야기. (약 32초)',
+    alt: '왜 맨날 시간이 모자랄까 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '첫인상이 전부를 가리는 이유',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.17',
