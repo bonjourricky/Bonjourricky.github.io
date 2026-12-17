@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '다들 나만 보는 것 같은 이유',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.18',
+    file: 'videos/spotlight-effect.mp4',
+    thumb: 'images/video13_thumb.jpg',
+    desc: '카페에서 컵을 쏟고 다들 나만 보는 것 같았던 순간, 사실 아무도 신경 쓰지 않았어요. 내 실수만 크게 보이는 스포트라이트 효과. (약 32초)',
+    alt: '다들 나만 보는 것 같은 이유 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '왜 맨날 시간이 모자랄까?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.17',
