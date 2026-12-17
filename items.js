@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '첫인상이 전부를 가리는 이유',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.17',
+    file: 'videos/halo-effect.mp4',
+    thumb: 'images/video11_thumb.jpg',
+    desc: '목소리 하나 좋았을 뿐인데 왜 다 좋아 보일까요? 한 가지 좋은 인상이 다른 판단까지 번지는 후광 효과. (약 32초)',
+    alt: '첫인상이 전부를 가리는 이유 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '하루가 나빴던 건 마지막 때문일지도 몰라',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.17',
