@@ -16,7 +16,7 @@ const VIDEOS = [
     title: '친구가 늦으면 성격 탓, 내가 늦으면 버스 탓?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.18',
-    file: 'videos/fundamental-attribution.mp4?v=1',
+    file: 'videos/fundamental-attribution.mp4?v=2',
     thumb: 'images/video16_thumb.jpg',
     desc: '친구가 늦으면 “원래 저래”, 내가 늦으면 “버스 탓”. 남의 행동은 성격으로, 내 행동은 상황으로 보는 기본적 귀인 오류 이야기예요. (약 34초)',
     alt: '친구가 늦으면 성격 탓, 내가 늦으면 버스 탓? 사막여우 쇼츠'
