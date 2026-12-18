@@ -612,6 +612,10 @@ function openItem(idx){
   const item = ITEMS[idx];
   state.index = idx;
   state.lastFocus = document.activeElement;
+  if(item && item.cat === 'shorts' && item.file){
+    const slug = String(item.file).replace(/^.*\//, '').replace(/\.[a-z0-9]+(\?.*)?$/i, '').replace(/[^a-z0-9-]/gi, '-').toLowerCase();
+    if(slug) fetch(`https://abacus.jasoncameron.dev/hit/bonjourricky-archive/vid-${slug}`).catch(() => {});
+  }
   const pos = state.list.indexOf(item);
   const total = state.list.length;
 
@@ -882,6 +886,19 @@ tocList?.addEventListener('click', e => {
         try { localStorage.setItem('rikki-visited-total', '1'); } catch(e){}
       }
     }).catch(() => {});
+
+  if(dayAction === 'hit'){
+    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${isMobile ? 'device-mobile' : 'device-desktop'}`).catch(() => {});
+
+    const ref = (document.referrer || '').toLowerCase();
+    let refKey = 'ref-direct';
+    if(ref.includes('youtube.com') || ref.includes('youtu.be')) refKey = 'ref-youtube';
+    else if(ref.includes('instagram.com') || ref.includes('l.instagram.com')) refKey = 'ref-instagram';
+    else if(ref.includes('naver.com')) refKey = 'ref-naver';
+    else if(ref) refKey = 'ref-other';
+    fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${refKey}`).catch(() => {});
+  }
 })();
 
 render();
