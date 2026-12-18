@@ -69,7 +69,12 @@ a{color:inherit}
 
 /* ---------- header ---------- */
 .site-head{position:sticky; top:0; z-index:40; background:var(--head-bg); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid var(--line)}
-.head-row{display:flex; align-items:center; justify-content:space-between; gap:16px; height:66px}
+.head-row{display:flex; align-items:center; justify-content:space-between; gap:12px; height:66px}
+.head-actions{display:flex; align-items:center; gap:8px}
+.view-switch{display:inline-flex; align-items:center; padding:3px; border-radius:100px; border:1px solid var(--line); background:var(--surface)}
+.view-tab{padding:5px 12px; border-radius:100px; font-size:12.5px; font-weight:700; color:var(--ink-2); transition:background .2s, color .2s}
+.view-tab:hover{color:var(--ink)}
+.view-tab.is-active{background:var(--ink); color:var(--bg)}
 .brand{display:flex; align-items:center; gap:11px; text-decoration:none}
 .brand svg{width:32px; height:32px; flex:0 0 auto}
 .brand-text{display:flex; flex-direction:column; line-height:1.15}
@@ -269,6 +274,39 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
   .cover-sub{margin-top:8px; font-size:13px}
   .cover-enter{margin-top:12px; padding:9px 20px; font-size:14px}
 }
+
+/* ---------- toc page (2페이지 목차 & 방문자수) ---------- */
+.toc-wrap{max-width:760px; margin:0 auto; padding:26px 0 68px}
+.visitor-bar{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:24px}
+.visitor-card{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-radius:16px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow)}
+.visitor-label{font-size:12.5px; font-weight:650; color:var(--ink-2)}
+.visitor-value{font-size:22px; font-weight:850; letter-spacing:-.03em; color:var(--accent); font-variant-numeric:tabular-nums}
+.toc-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line)}
+.toc-head h1{margin:6px 0 0; font-size:clamp(24px,4vw,32px); font-weight:850; letter-spacing:-.035em; line-height:1.2}
+.toc-controls{display:flex; align-items:center; gap:8px}
+.toc-btn{padding:7px 13px; border-radius:100px; border:1px solid var(--line-strong); background:var(--surface); font-size:12.5px; font-weight:650; color:var(--ink-2); transition:background .2s, color .2s, border-color .2s}
+.toc-btn:hover{border-color:var(--accent); color:var(--ink)}
+.toc-btn--primary{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.toc-btn--primary:hover{opacity:.9; color:var(--bg)}
+.toc-list{display:flex; flex-direction:column; gap:8px}
+.toc-row{display:flex; align-items:center; gap:14px; width:100%; padding:13px 16px; border-radius:14px; border:1px solid var(--line); background:var(--surface); text-align:left; transition:transform .2s ease, border-color .2s, box-shadow .2s}
+.toc-row:hover{transform:translateX(3px); border-color:var(--accent); box-shadow:var(--shadow)}
+.toc-row:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.toc-num{flex:0 0 auto; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); color:var(--accent); font-size:12px; font-weight:800; font-variant-numeric:tabular-nums}
+.toc-info{flex:1; min-width:0}
+.toc-title{display:block; font-size:15px; font-weight:750; letter-spacing:-.02em; color:var(--ink); line-height:1.4}
+.toc-sub{display:block; margin-top:2px; font-size:12px; color:var(--ink-3)}
+.toc-play{flex:0 0 auto; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); color:var(--ink-2); transition:background .2s, color .2s}
+.toc-row:hover .toc-play{background:var(--accent); color:#fff}
+.toc-play svg{width:13px; height:13px; margin-left:1px; fill:currentColor}
+.toc-foot{margin-top:22px; display:flex; justify-content:center}
+@media (max-width:560px){
+  .toc-wrap{padding:18px 0 54px}
+  .visitor-card{padding:12px 14px}
+  .visitor-value{font-size:19px}
+  .toc-row{padding:11px 12px; gap:11px}
+  .toc-title{font-size:14px}
+}
 </style>
 </head>
 <body id="top">
@@ -303,12 +341,18 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
         <small>리키.홈페이지.한국</small>
       </span>
     </a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트·다크 테마 바꾸기" title="테마 바꾸기">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
-    </button>
+    <div class="head-actions">
+      <div class="view-switch" role="tablist" aria-label="화면 전환">
+        <button class="view-tab is-active" type="button" id="tabToc" data-view="toc" role="tab" aria-selected="true">목차</button>
+        <button class="view-tab" type="button" id="tabArchive" data-view="archive" role="tab" aria-selected="false">아카이브</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트·다크 테마 바꾸기" title="테마 바꾸기">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
   </div>
-  <nav class="filters" aria-label="카테고리 필터">
+  <nav class="filters" id="filtersNav" aria-label="카테고리 필터" hidden>
     <div class="wrap" id="filters">
       <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="n" data-count="all">0</span></button>
       <button class="chip" type="button" data-filter="shorts" aria-pressed="false">영상 <span class="n" data-count="shorts">0</span></button>
@@ -326,6 +370,36 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
 </header>
 
 <main>
+  <section class="wrap" id="tocSection" aria-label="영상 목차">
+    <div class="toc-wrap">
+      <div class="visitor-bar" aria-label="방문자 수">
+        <div class="visitor-card">
+          <span class="visitor-label">오늘 방문자</span>
+          <span class="visitor-value" id="visitToday">-</span>
+        </div>
+        <div class="visitor-card">
+          <span class="visitor-label">누적 방문자</span>
+          <span class="visitor-value" id="visitTotal">-</span>
+        </div>
+      </div>
+      <div class="toc-head">
+        <div>
+          <p class="eyebrow">Table of Contents</p>
+          <h1>영상 목차 <span id="tocCount" style="font-size:16px;font-weight:700;color:var(--accent)"></span></h1>
+        </div>
+        <div class="toc-controls">
+          <button class="toc-btn" type="button" id="tocSortBtn">최신순 보기</button>
+          <button class="toc-btn toc-btn--primary" type="button" id="goArchiveBtn">전체 아카이브</button>
+        </div>
+      </div>
+      <div class="toc-list" id="tocList"></div>
+      <div class="toc-foot">
+        <button class="toc-btn" type="button" id="goArchiveBtnBottom">카드형 전체 아카이브 보기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="archiveSection" hidden>
   <section class="wrap">
     <div class="hero">
       <p class="eyebrow">Personal Archive</p>
@@ -342,6 +416,7 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
     </div>
     <section class="grid" id="grid" aria-label="아카이브 목록"></section>
     <noscript><p style="padding:0 0 60px;color:var(--ink-2)">이 페이지는 자바스크립트로 목록을 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  </div>
   </div>
 </main>
 
@@ -715,7 +790,103 @@ if(coverGate){
   });
 }
 
+/* ---------- 2페이지 목차 & 화면 전환 ---------- */
+const tocSection = document.getElementById('tocSection');
+const archiveSection = document.getElementById('archiveSection');
+const filtersNav = document.getElementById('filtersNav');
+const tabToc = document.getElementById('tabToc');
+const tabArchive = document.getElementById('tabArchive');
+const tocList = document.getElementById('tocList');
+const tocCount = document.getElementById('tocCount');
+const tocSortBtn = document.getElementById('tocSortBtn');
+let tocAscending = true;
+
+function setView(view){
+  const isToc = view === 'toc';
+  tocSection.hidden = !isToc;
+  archiveSection.hidden = isToc;
+  filtersNav.hidden = isToc;
+  tabToc.classList.toggle('is-active', isToc);
+  tabArchive.classList.toggle('is-active', !isToc);
+  tabToc.setAttribute('aria-selected', String(isToc));
+  tabArchive.setAttribute('aria-selected', String(!isToc));
+  window.scrollTo({ top: 0 });
+}
+
+tabToc?.addEventListener('click', () => setView('toc'));
+tabArchive?.addEventListener('click', () => setView('archive'));
+document.getElementById('goArchiveBtn')?.addEventListener('click', () => setView('archive'));
+document.getElementById('goArchiveBtnBottom')?.addEventListener('click', () => setView('archive'));
+
+function renderToc(){
+  const videos = ITEMS.filter(it => it.cat === 'shorts');
+  const ordered = tocAscending ? [...videos].reverse() : [...videos];
+  if(tocCount) tocCount.textContent = `${videos.length}편`;
+  if(tocSortBtn) tocSortBtn.textContent = tocAscending ? '최신순 보기' : '1편부터 보기';
+  tocList.innerHTML = ordered.map((item, i) => {
+    const num = tocAscending ? i + 1 : videos.length - i;
+    const idx = ITEMS.indexOf(item);
+    return `<button class="toc-row" type="button" data-toc-idx="${idx}">
+      <span class="toc-num">${String(num).padStart(2, '0')}</span>
+      <span class="toc-info">
+        <span class="toc-title">${esc(item.title)}</span>
+        <span class="toc-sub">${esc(item.date || '')}${item.tag ? ` · ${esc(item.tag)}` : ''}</span>
+      </span>
+      <span class="toc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+    </button>`;
+  }).join('');
+}
+
+tocSortBtn?.addEventListener('click', () => {
+  tocAscending = !tocAscending;
+  renderToc();
+});
+
+tocList?.addEventListener('click', e => {
+  const row = e.target.closest('[data-toc-idx]');
+  if(row) openItem(Number(row.dataset.tocIdx));
+});
+
+/* ---------- 일일 · 누적 방문자수 (abacus.jasoncameron.dev) ---------- */
+(function initVisitors(){
+  const todayEl = document.getElementById('visitToday');
+  const totalEl = document.getElementById('visitTotal');
+  if(!todayEl || !totalEl) return;
+
+  const kstDay = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const NS = 'bonjourricky-archive';
+  let visitedTotal = false;
+  let lastDay = '';
+  try {
+    visitedTotal = localStorage.getItem('rikki-visited-total') === '1';
+    lastDay = localStorage.getItem('rikki-visit-day') || '';
+  } catch(e){}
+
+  const totalAction = visitedTotal ? 'get' : 'hit';
+  const dayAction = lastDay === kstDay ? 'get' : 'hit';
+
+  fetch(`https://abacus.jasoncameron.dev/${dayAction}/${NS}/day-${kstDay}`)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if(d && typeof d.value === 'number'){
+        todayEl.textContent = `${d.value.toLocaleString('ko-KR')}명`;
+        try { localStorage.setItem('rikki-visit-day', kstDay); } catch(e){}
+      }
+    }).catch(() => {});
+
+  fetch(`https://abacus.jasoncameron.dev/${totalAction}/${NS}/total`)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if(d && typeof d.value === 'number'){
+        totalEl.textContent = `${d.value.toLocaleString('ko-KR')}명`;
+        try { localStorage.setItem('rikki-visited-total', '1'); } catch(e){}
+      }
+    }).catch(() => {});
+})();
+
 render();
+renderToc();
+setView('toc');
 </script>
 </body>
 </html>
