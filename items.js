@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '내 불안, 다 들킨 줄 알았어',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.18',
+    file: 'videos/transparency-illusion.mp4?v=1',
+    thumb: 'images/video17_thumb.jpg',
+    desc: '발표할 때 떨리는 거, 다 티 난 줄 알았어? 남들은 내 떨림보다 자기 생각에 더 바빠요. 내 감정이 남에게 실제보다 훨씬 잘 보인다고 느끼는 투명성 착각 이야기예요. (약 21초)',
+    alt: '내 불안, 다 들킨 줄 알았어 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '친구가 늦으면 성격 탓, 내가 늦으면 버스 탓?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.18',
