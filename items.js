@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '바꾸기 싫은 게 아니라 익숙한 거야',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.18',
+    file: 'videos/status-quo-bias.mp4',
+    thumb: 'images/video15_thumb.jpg',
+    desc: '더 좋은 길이 있는데도 늘 하던 대로 가는 이유는 게으름이 아니라, 뇌가 아는 길을 안전하다고 착각하는 현상유지 편향 때문이에요. (약 33초)',
+    alt: '바꾸기 싫은 게 아니라 익숙한 거야 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '수백 명 소리 속에서 내 이름만 들린 이유',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.18',
