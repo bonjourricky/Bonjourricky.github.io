@@ -12,6 +12,16 @@ const WEBTOONS = [];
 
 const VIDEOS = [
   {
+    topic: 'relationship',
+    title: '거절을 못 하면 생기는 일',
+    tag: '사막여우 쇼츠',
+    date: '2026.12.20',
+    file: 'videos/refusal-fox.mp4?v=3',
+    thumb: 'images/video1_thumb.jpg?v=2',
+    desc: '“아 네, 제가 할게요!” 여기, 거절을 못 하는 사막여우가 있습니다. 밤마다 후회하던 사막여우가 이번엔 딱 한 번, 어렵다고 말해 보기로 해요 🦊 (약 29초)',
+    alt: '거절을 못 하면 생기는 일 쇼츠 영상'
+  },
+  {
     topic: 'emotion',
     title: '삐뚤게 만든 의자, 왜 버리기가 싫을까?',
     tag: '사막여우 쇼츠 · 인지심리',
@@ -190,16 +200,6 @@ const VIDEOS = [
     thumb: 'images/video3_thumb.jpg',
     desc: '남 좋은 소식에 축하하면서도 작아지는 마음. 오늘은 남 속도가 아니라, 내 속도를 믿어볼래요.',
     alt: '축하하면서도 마음이 작아질 때 — 오늘은 내 속도를 믿어볼래 사막여우 쇼츠'
-  },
-  {
-    topic: 'relationship',
-    title: '거절을 못 하면 생기는 일',
-    tag: '사막여우 쇼츠',
-    date: '2026.12.14',
-    file: 'videos/refusal-fox.mp4?v=3',
-    thumb: 'images/video1_thumb.jpg?v=2',
-    desc: '“아 네, 제가 할게요!” 여기, 거절을 못 하는 사막여우가 있습니다. 밤마다 후회하던 사막여우가 이번엔 딱 한 번, 어렵다고 말해 보기로 해요 🦊 (약 29초)',
-    alt: '거절을 못 하면 생기는 일 쇼츠 영상'
   },
   {
     topic: 'relationship',
