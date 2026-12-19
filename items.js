@@ -196,9 +196,9 @@ const VIDEOS = [
     title: '거절을 못 하면 생기는 일',
     tag: '사막여우 쇼츠',
     date: '2026.12.14',
-    file: 'videos/refusal-fox.mp4',
-    thumb: 'images/video1_thumb.jpg',
-    desc: '“아 네, 제가 할게요!” 여기, 거절을 못 하는 사막여우가 있습니다.',
+    file: 'videos/refusal-fox.mp4?v=2',
+    thumb: 'images/video1_thumb.jpg?v=2',
+    desc: '“아 네, 제가 할게요!” 여기, 거절을 못 하는 사막여우가 있습니다. 밤마다 후회하던 사막여우가 이번엔 딱 한 번, 어렵다고 말해 보기로 해요 🦊 (약 38초)',
     alt: '거절을 못 하면 생기는 일 쇼츠 영상'
   },
   {
