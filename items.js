@@ -16,7 +16,7 @@ const VIDEOS = [
     title: '10만 원이 왜 싸게 느껴질까?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.20',
-    file: 'videos/anchoring-effect.mp4?v=2',
+    file: 'videos/anchoring-effect.mp4?v=3',
     thumb: 'images/video19_thumb.jpg',
     desc: '10만 원이 왜 싸게 느껴질까요? 처음 본 숫자가 기준이 되어 다음 가격이 싸게 느껴지는 마음, 앵커링 효과예요. 숫자 하나에 마음 맡기지 말고 내 기준을 먼저 세워 보세요 🦊🎧 구독하시면 매일 사막여우 심리 한 컷을 보실 수 있어요. (약 38초)',
     alt: '10만 원이 왜 싸게 느껴질까? 사막여우 쇼츠'
