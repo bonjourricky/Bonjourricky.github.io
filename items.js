@@ -16,9 +16,9 @@ const VIDEOS = [
     title: '이 운세, 왜 나만 아는 것 같지?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.19',
-    file: 'videos/barnum-effect.mp4?v=1',
+    file: 'videos/barnum-effect.mp4?v=2',
     thumb: 'images/video18_thumb.jpg',
-    desc: '누구에게나 맞는 말이 나에게만 꼭 맞는 것처럼 느껴지나요? 모호한 설명을 내 이야기로 받아들이는 바넘 효과 이야기예요. (약 23초)',
+    desc: '누구에게나 맞는 말이 나에게만 꼭 맞는 것처럼 느껴지나요? 모호한 설명을 내 이야기로 받아들이는 바넘 효과 이야기예요. (약 30초)',
     alt: '이 운세, 왜 나만 아는 것 같지? 사막여우 쇼츠'
   },
   {
