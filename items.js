@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '삐뚤게 만든 의자, 왜 버리기가 싫을까?',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.20',
+    file: 'videos/ikea-effect.mp4?v=1',
+    thumb: 'images/video20_thumb.jpg',
+    desc: '삐뚤어도, 나사가 거꾸로여도 내가 만든 건 이상하게 못 버리게 되죠. 직접 만든 것에 애착이 더 붙는 마음을 이케아 효과라고 해요. 서툰 자국에 내 시간이 남아 있어서 그래요 🦊🪑 구독하시면 매일 사막여우 심리 한 컷을 보실 수 있어요. (약 38초)',
+    alt: '삐뚤게 만든 의자, 왜 버리기가 싫을까? 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '10만 원이 왜 싸게 느껴질까?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.20',
