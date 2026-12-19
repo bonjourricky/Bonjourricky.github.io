@@ -13,6 +13,16 @@ const WEBTOONS = [];
 const VIDEOS = [
   {
     topic: 'emotion',
+    title: '처음 본 가격, 왜 계속 기준이 될까?',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.20',
+    file: 'videos/anchoring-effect.mp4?v=1',
+    thumb: 'images/video19_thumb.jpg',
+    desc: '처음 본 숫자가 기준이 되어 다음 가격까지 다르게 느껴지신 적 있으신가요? 앵커링 효과 때문이에요. 기준은 내가 정하는 거예요 🦊🎧 구독하시면 매일 사막여우 심리 한 컷을 보실 수 있어요. (약 31초)',
+    alt: '처음 본 가격, 왜 계속 기준이 될까? 사막여우 쇼츠'
+  },
+  {
+    topic: 'emotion',
     title: '이 운세, 왜 나만 아는 것 같지?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.19',
