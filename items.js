@@ -16,8 +16,8 @@ const VIDEOS = [
     title: '아홉 개를 가졌는데, 왜 한 개만 보일까?',
     tag: '사막여우 쇼츠 · 인지심리',
     date: '2026.12.21',
-    file: 'videos/loss-aversion.mp4?v=1',
-    thumb: 'images/video22_thumb.jpg',
+    file: 'videos/loss-aversion.mp4?v=2',
+    thumb: 'images/video22_thumb.jpg?v=2',
     desc: '조개를 열 개 주웠는데 파도가 하나를 쓸어갔어요. 주머니는 아직 묵직한데 마음은 잃은 하나에 가 있죠. 얻는 기쁨보다 잃는 아픔이 더 크게 느껴지는 마음, 손실 회피예요. 잃은 건 크게 울고, 가진 건 조용히 빛나요. 네 주머니엔 아직 반짝이는 것들이 가득해요 🦊 구독하시면 매일 사막여우 심리 한 컷을 보실 수 있어요. (약 39초)',
     alt: '아홉 개를 가졌는데, 왜 한 개만 보일까? 사막여우 쇼츠'
   },
