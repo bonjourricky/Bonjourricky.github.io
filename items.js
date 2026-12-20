@@ -12,6 +12,16 @@ const WEBTOONS = [];
 
 const VIDEOS = [
   {
+    topic: 'emotion',
+    title: '반밖에? 반이나? 같은 컵인데 왜 기분이 달라질까?',
+    tag: '사막여우 쇼츠 · 인지심리',
+    date: '2026.12.20',
+    file: 'videos/framing-effect.mp4?v=1',
+    thumb: 'images/video21_thumb.jpg',
+    desc: '똑같은 반 컵인데 어떤 날은 “반밖에”로, 어떤 날은 “반이나”로 보이죠. 같은 사실도 어떤 틀에 담느냐로 달라 보이는 마음, 프레이밍 효과예요. 오늘 네 컵엔 아직 따뜻한 물이 남아 있어요 🦊 구독하시면 매일 사막여우 심리 한 컷을 보실 수 있어요. (약 37초)',
+    alt: '반밖에? 반이나? 같은 컵인데 왜 기분이 달라질까? 사막여우 쇼츠'
+  },
+  {
     topic: 'relationship',
     title: '거절을 못 하면 생기는 일',
     tag: '사막여우 쇼츠',
