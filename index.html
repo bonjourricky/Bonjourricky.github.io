@@ -354,6 +354,7 @@ dialog video{display:block;width:100%;max-height:66vh;aspect-ratio:9/16;object-f
   /* 영상 보기 */
   var dlg=$("#dlg"),vid=$("#vid");
   function open(i){
+    intro.pause();
     idx=i;var v=cur[i],k=stem(v);
     vid.src=v.file;vid.poster=v.thumb;
     $("#dt").textContent=v.title;$("#dd").textContent=v.desc||"";
@@ -371,6 +372,7 @@ dialog video{display:block;width:100%;max-height:66vh;aspect-ratio:9/16;object-f
   dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
   dlg.addEventListener("close",function(){
     vid.pause();vid.removeAttribute("src");vid.load();
+    intro.play().catch(function(){});
     try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   });
   $("#copy").onclick=function(){
