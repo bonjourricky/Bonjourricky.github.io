@@ -275,12 +275,8 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
   .cover-enter{margin-top:12px; padding:9px 20px; font-size:14px}
 }
 
-/* ---------- toc page (2페이지 목차 & 방문자수) ---------- */
+/* ---------- toc page (2페이지 목차) ---------- */
 .toc-wrap{max-width:760px; margin:0 auto; padding:26px 0 68px}
-.visitor-bar{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:24px}
-.visitor-card{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-radius:16px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow)}
-.visitor-label{font-size:12.5px; font-weight:650; color:var(--ink-2)}
-.visitor-value{font-size:22px; font-weight:850; letter-spacing:-.03em; color:var(--accent); font-variant-numeric:tabular-nums}
 .toc-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line)}
 .toc-head h1{margin:6px 0 0; font-size:clamp(24px,4vw,32px); font-weight:850; letter-spacing:-.035em; line-height:1.2}
 .toc-controls{display:flex; align-items:center; gap:8px}
@@ -302,8 +298,6 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
 .toc-foot{margin-top:22px; display:flex; justify-content:center}
 @media (max-width:560px){
   .toc-wrap{padding:18px 0 54px}
-  .visitor-card{padding:12px 14px}
-  .visitor-value{font-size:19px}
   .toc-row{padding:11px 12px; gap:11px}
   .toc-title{font-size:14px}
 }
@@ -372,16 +366,6 @@ html[data-theme="light"] .chip.is-active .n{background:rgba(255,255,255,.2)}
 <main>
   <section class="wrap" id="tocSection" aria-label="영상 목차">
     <div class="toc-wrap">
-      <div class="visitor-bar" aria-label="방문자 수">
-        <div class="visitor-card">
-          <span class="visitor-label">오늘 방문자</span>
-          <span class="visitor-value" id="visitToday">-</span>
-        </div>
-        <div class="visitor-card">
-          <span class="visitor-label">누적 방문자</span>
-          <span class="visitor-value" id="visitTotal">-</span>
-        </div>
-      </div>
       <div class="toc-head">
         <div>
           <p class="eyebrow">Table of Contents</p>
@@ -851,12 +835,8 @@ tocList?.addEventListener('click', e => {
   if(row) openItem(Number(row.dataset.tocIdx));
 });
 
-/* ---------- 일일 · 누적 방문자수 (abacus.jasoncameron.dev) ---------- */
+/* ---------- 익명 방문 집계 (abacus.jasoncameron.dev) — 화면에는 표시하지 않고 기록만 전송 ---------- */
 (function initVisitors(){
-  const todayEl = document.getElementById('visitToday');
-  const totalEl = document.getElementById('visitTotal');
-  if(!todayEl || !totalEl) return;
-
   const kstDay = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   const NS = 'bonjourricky-archive';
   let visitedTotal = false;
@@ -873,7 +853,6 @@ tocList?.addEventListener('click', e => {
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       if(d && typeof d.value === 'number'){
-        todayEl.textContent = `${d.value.toLocaleString('ko-KR')}명`;
         try { localStorage.setItem('rikki-visit-day', kstDay); } catch(e){}
       }
     }).catch(() => {});
@@ -882,7 +861,6 @@ tocList?.addEventListener('click', e => {
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       if(d && typeof d.value === 'number'){
-        totalEl.textContent = `${d.value.toLocaleString('ko-KR')}명`;
         try { localStorage.setItem('rikki-visited-total', '1'); } catch(e){}
       }
     }).catch(() => {});
