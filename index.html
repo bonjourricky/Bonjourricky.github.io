@@ -617,7 +617,9 @@ function openItem(idx){
   state.lastFocus = document.activeElement;
   if(item && item.cat === 'shorts' && item.file){
     const slug = String(item.file).replace(/^.*\//, '').replace(/\.[a-z0-9]+(\?.*)?$/i, '').replace(/[^a-z0-9-]/gi, '-').toLowerCase();
-    if(slug) fetch(`https://abacus.jasoncameron.dev/hit/bonjourricky-archive/vid-${slug}`).catch(() => {});
+    let isOwner = false;
+    try { isOwner = localStorage.getItem('rikki-is-owner') === '1'; } catch(e){}
+    if(slug && !isOwner) fetch(`https://abacus.jasoncameron.dev/hit/bonjourricky-archive/vid-${slug}`).catch(() => {});
   }
   const pos = state.list.indexOf(item);
   const total = state.list.length;
@@ -856,6 +858,7 @@ tocList?.addEventListener('click', e => {
 
 /* ---------- 익명 방문 집계 (abacus.jasoncameron.dev) — 화면에는 표시하지 않고 기록만 전송 ---------- */
 (function initVisitors(){
+  try { if(localStorage.getItem('rikki-is-owner') === '1') return; } catch(e){}
   const kstDay = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   const NS = 'bonjourricky-archive';
   let visitedTotal = false;

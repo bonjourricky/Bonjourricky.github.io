@@ -32,6 +32,16 @@
   }
   .title-box h1{font-size:20px;font-weight:700;letter-spacing:-0.02em}
   .title-box p{font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .owner-badge{
+    display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+    padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink-soft);
+    font-size:11px;font-weight:600;line-height:1.4;cursor:pointer;
+    font-family:inherit;transition:border-color .15s,color .15s;
+  }
+  .owner-badge:hover{border-color:var(--accent);color:var(--accent)}
+  .owner-badge.is-on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .owner-badge .owner-hint{font-weight:500;opacity:.75}
   .actions{display:flex;gap:8px;align-items:center}
   .btn{
     appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
@@ -151,6 +161,7 @@
     <div class="title-box">
       <h1>📊 리키 아카이브 관리자 통계</h1>
       <p id="updatedAt">데이터 불러오는 중...</p>
+      <button class="owner-badge" id="ownerBadge" type="button" aria-pressed="true" title="누르면 이 기기의 방문 집계 제외를 해제·재설정해요"></button>
     </div>
     <div class="actions">
       <button class="btn" id="lockBtn" type="button">잠그기</button>
@@ -362,11 +373,35 @@ document.getElementById('sortToggleBtn').addEventListener('click', e => {
 const LOCK_SALT = 'rikki-admin-v1:';
 const LOCK_HASH = 'd3fe8dc3780e0416ba9a76fe2fa4ecb94f16f3003b09a93215016ed8b3094ea4';
 const LOCK_KEY = 'rikki-admin-unlocked';
+const OWNER_KEY = 'rikki-is-owner';
 const lockScreen = document.getElementById('lockScreen');
 const dashboard = document.getElementById('dashboard');
 const lockForm = document.getElementById('lockForm');
 const lockInput = document.getElementById('lockInput');
 const lockError = document.getElementById('lockError');
+const ownerBadge = document.getElementById('ownerBadge');
+
+function isOwnerExcluded(){
+  try { return localStorage.getItem(OWNER_KEY) === '1'; } catch(err){ return false; }
+}
+
+function renderOwnerBadge(){
+  const on = isOwnerExcluded();
+  ownerBadge.classList.toggle('is-on', on);
+  ownerBadge.setAttribute('aria-pressed', String(on));
+  ownerBadge.innerHTML = on
+    ? '🛡️ 이 기기는 방문 집계 제외 중 <span class="owner-hint">· 누르면 해제</span>'
+    : '👀 이 기기는 방문 집계에 포함됨 <span class="owner-hint">· 누르면 제외</span>';
+}
+
+ownerBadge.addEventListener('click', () => {
+  try {
+    if(isOwnerExcluded()) localStorage.removeItem(OWNER_KEY);
+    else localStorage.setItem(OWNER_KEY, '1');
+  } catch(err){}
+  renderOwnerBadge();
+});
+renderOwnerBadge();
 
 async function hashPasscode(value){
   const bytes = new TextEncoder().encode(LOCK_SALT + value);
@@ -397,6 +432,8 @@ lockForm.addEventListener('submit', async e => {
     const digest = await hashPasscode(value);
     if(value && digest === LOCK_HASH){
       try { sessionStorage.setItem(LOCK_KEY, '1'); } catch(err){}
+      try { localStorage.setItem(OWNER_KEY, '1'); } catch(err){}
+      renderOwnerBadge();
       showDashboard();
     } else {
       lockError.textContent = '비밀번호가 맞지 않아요.';
