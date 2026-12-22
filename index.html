@@ -172,7 +172,8 @@ dialog video{display:block;width:100%;max-height:66vh;aspect-ratio:9/16;object-f
   <figure class="phone" style="margin-inline:auto">
     <i class="l"></i><i class="r"></i>
     <video id="intro" src="videos/signature-intro.mp4?v=3" poster="images/cover-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="리키 인트로 영상"></video>
-    <button class="snd" id="snd" type="button">소리 켜기</button>
+    <audio id="bgm" src="videos/intro-bgm.mp3?v=1" loop preload="none"></audio>
+    <button class="snd" id="snd" type="button" aria-pressed="false">소리 켜기</button>
     <img class="fox" id="herofox" src="images/ricky/hero.webp" alt="리키가 인사해요" width="480" height="488" draggable="false" role="button" tabindex="0" aria-label="리키가 인사해요 — 누르면 윙크해요" onerror="this.dataset.dead='1';this.hidden=true">
   </figure>
 </header>
@@ -284,9 +285,88 @@ dialog video{display:block;width:100%;max-height:66vh;aspect-ratio:9/16;object-f
   var gava=$("#greet-img");
   if(gava&&!gava.dataset.dead)gava.setAttribute("src","images/ricky/time-"+slot+".webp");
 
-  /* 인트로 소리 */
-  var intro=$("#intro"),snd=$("#snd");
-  snd.onclick=function(){intro.muted=!intro.muted;if(!intro.muted)intro.play().catch(function(){});snd.textContent=intro.muted?"소리 켜기":"소리 끄기"};
+  /* 인트로 소리 — 영상은 항상 무음 루프, BGM은 버튼으로만 재생(0.25초 페이드) */
+  var intro=$("#intro"),snd=$("#snd"),bgm=$("#bgm");
+  var bgmOn=false,bgmPausedByModal=false;
+  var actx=null,bgmSrc=null,bgmGain=null,bgmFade=null,audioRouted=false;
+  var BGM_FADE=0.25;
+  function bgmRoute(){
+    if(audioRouted)return true;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return false;
+      if(!actx)actx=new AC();
+      if(!bgmSrc){
+        bgmSrc=actx.createMediaElementSource(bgm);
+        bgmGain=actx.createGain();
+        bgmGain.gain.value=0;
+        bgmSrc.connect(bgmGain);bgmGain.connect(actx.destination);
+      }
+      audioRouted=true;return true;
+    }catch(e){audioRouted=false;return false}
+  }
+  function syncSnd(){
+    if(!snd)return;
+    snd.textContent=bgmOn?"소리 끄기":"소리 켜기";
+    snd.setAttribute("aria-pressed",bgmOn?"true":"false");
+  }
+  function bgmSetOn(on){
+    if(!bgm)return;
+    if(bgmFade){clearTimeout(bgmFade);bgmFade=null}
+    bgmOn=!!on;
+    if(bgmOn){
+      if(bgmRoute()){
+        try{
+          if(actx.state==="suspended")actx.resume().catch(function(){});
+          var n=actx.currentTime,g=bgmGain.gain;
+          g.cancelScheduledValues(n);
+          g.setValueAtTime(0,n);
+          g.linearRampToValueAtTime(1,n+BGM_FADE);
+        }catch(e){}
+        var p=bgm.play();
+        if(p&&p.catch)p.catch(function(){bgmOn=false;syncSnd()});
+      }else{
+        try{var p2=bgm.play();if(p2&&p2.catch)p2.catch(function(){bgmOn=false;syncSnd()})}catch(e){bgmOn=false}
+      }
+    }else{
+      if(audioRouted&&bgmGain&&actx){
+        try{
+          var n2=actx.currentTime,g2=bgmGain.gain;
+          g2.cancelScheduledValues(n2);
+          g2.setValueAtTime(g2.value,n2);
+          g2.linearRampToValueAtTime(0,n2+BGM_FADE);
+          bgmFade=setTimeout(function(){if(!bgmOn)bgm.pause();bgmFade=null},BGM_FADE*1000+40);
+        }catch(e){bgm.pause()}
+      }else{bgm.pause()}
+    }
+    syncSnd();
+  }
+  function bgmPauseForModal(){
+    if(!bgmOn)return;
+    if(bgmPausedByModal)return;
+    bgmPausedByModal=true;
+    if(bgmFade){clearTimeout(bgmFade);bgmFade=null}
+    try{if(audioRouted&&bgmGain&&actx){var n=actx.currentTime;bgmGain.gain.cancelScheduledValues(n);bgmGain.gain.setValueAtTime(0,n)}}catch(e){}
+    bgm.pause();
+  }
+  function bgmResumeFromModal(){
+    if(!bgmPausedByModal)return;
+    bgmPausedByModal=false;
+    if(!bgmOn)return;
+    if(audioRouted&&bgmGain&&actx){
+      try{
+        if(actx.state==="suspended")actx.resume().catch(function(){});
+        var n=actx.currentTime,g=bgmGain.gain;
+        g.cancelScheduledValues(n);
+        g.setValueAtTime(0,n);
+        g.linearRampToValueAtTime(1,n+BGM_FADE);
+      }catch(e){}
+    }
+    var p=bgm.play();
+    if(p&&p.catch)p.catch(function(){});
+  }
+  if(snd)snd.onclick=function(){bgmSetOn(!bgmOn)};
+  if(intro)intro.muted=true;
 
   /* 히어로 리키 — 누르면 윙크 (그림이 없으면 조용히 유지) */
   var fox=$("#herofox");
@@ -355,6 +435,7 @@ dialog video{display:block;width:100%;max-height:66vh;aspect-ratio:9/16;object-f
   var dlg=$("#dlg"),vid=$("#vid");
   function open(i){
     intro.pause();
+    bgmPauseForModal();
     idx=i;var v=cur[i],k=stem(v);
     vid.src=v.file;vid.poster=v.thumb;
     $("#dt").textContent=v.title;$("#dd").textContent=v.desc||"";
@@ -373,6 +454,7 @@ dialog video{display:block;width:100%;max-height:66vh;aspect-ratio:9/16;object-f
   dlg.addEventListener("close",function(){
     vid.pause();vid.removeAttribute("src");vid.load();
     intro.play().catch(function(){});
+    bgmResumeFromModal();
     try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   });
   $("#copy").onclick=function(){
