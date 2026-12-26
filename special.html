@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1620">
+<meta name="color-scheme" content="dark">
+<title>불량리키 스페셜 · 리키의 아카이브</title>
+<link rel="icon" type="image/png" sizes="192x192" href="images/app-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0e1620; --dusk:#16222f; --surface:rgba(255,255,255,.06);
+    --ink:#f3efe6; --muted:#aebac6; --line:rgba(255,255,255,.14);
+    --mint:#8fe3d0; --fox:#f4b06a; --bad:#ff8a80;
+    --display:"Jua","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    --body:"Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{color-scheme:dark}
+  body{
+    margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 var(--body);
+    background:
+      radial-gradient(1200px 600px at 80% -10%,rgba(244,176,106,.16),transparent 60%),
+      radial-gradient(900px 500px at 0% 110%,rgba(143,227,208,.10),transparent 60%),
+      linear-gradient(180deg,var(--night) 0%,var(--dusk) 60%,#101a25 100%);
+    background-attachment:fixed;
+    padding:20px 16px 56px;
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+  .wrap{max-width:1000px;margin:0 auto}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;
+    text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .btn:hover{border-color:var(--fox);color:var(--fox)}
+  .btn-primary{background:var(--fox);border-color:var(--fox);color:#1b1208}
+  .btn-primary:hover{color:#1b1208;opacity:.92}
+  .btn:disabled{opacity:.35;cursor:default}
+
+  /* 잠금 화면 */
+  .lock-screen{min-height:calc(100svh - 60px);display:flex;align-items:center;justify-content:center}
+  .lock-card{
+    width:100%;max-width:370px;background:rgba(20,30,42,.86);border:1px solid var(--line);
+    border-radius:22px;padding:32px 24px 24px;text-align:center;
+    box-shadow:0 24px 70px rgba(0,0,0,.45);backdrop-filter:blur(8px);
+  }
+  .lock-icon{
+    width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
+    background:rgba(244,176,106,.16);color:var(--fox);
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+  }
+  .lock-card h1{font:400 22px/1.3 var(--display);margin:0;letter-spacing:.01em}
+  .lock-card p{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .lock-form{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .lock-input{
+    width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--ink);font-size:18px;font-weight:700;
+    text-align:center;letter-spacing:.35em;font-family:inherit;outline:none;
+  }
+  .lock-input::placeholder{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+  .lock-input:focus{border-color:var(--fox);box-shadow:0 0 0 3px rgba(244,176,106,.2)}
+  .lock-form .btn-primary{justify-content:center;padding:11px 14px;font-size:14px}
+  .lock-error{font-size:12px;font-weight:700;color:var(--bad);min-height:18px;margin-top:10px}
+  .lock-home{margin-top:16px;font-size:12px;color:var(--muted)}
+  .lock-home a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .lock-home a:hover{color:var(--fox);border-color:var(--fox)}
+
+  /* 스페셜 목록 */
+  header.top{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--line);
+  }
+  .title-box h1{font:400 clamp(1.7rem,5vw,2.2rem)/1.2 var(--display);margin:0;letter-spacing:.01em}
+  .title-box h1 .tag{
+    display:inline-block;vertical-align:middle;margin-right:8px;padding:3px 10px;border-radius:999px;
+    background:rgba(244,176,106,.16);color:var(--fox);font:700 11px/1.4 var(--body);
+    letter-spacing:.08em;text-transform:uppercase;
+  }
+  .title-box p{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (min-width:720px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+  .card{
+    position:relative;display:block;width:100%;padding:0;text-align:left;border:1px solid var(--line);
+    border-radius:16px;background:var(--surface);overflow:hidden;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  @media (hover:hover){.card:hover{transform:translateY(-3px);border-color:rgba(244,176,106,.6);box-shadow:0 16px 36px rgba(0,0,0,.38)}}
+  .card .pic{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#0b121a}
+  .card img{display:block;width:100%;height:100%;object-fit:cover;border:0}
+  .card .num{
+    position:absolute;top:10px;left:10px;padding:2px 9px;border-radius:999px;
+    background:rgba(10,16,24,.72);color:var(--fox);font:700 11px/1.5 var(--body);letter-spacing:.08em;
+  }
+  .card .play{
+    position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;
+    background:rgba(10,16,24,.72);color:var(--mint);display:flex;align-items:center;justify-content:center;
+    font-size:14px;pointer-events:none;
+  }
+  .card .body{display:block;padding:11px 12px 13px}
+  .card .t{display:block;font:400 1.02rem/1.35 var(--display);word-break:keep-all}
+  .card .m{display:block;margin-top:5px;color:var(--muted);font-size:.8rem;line-height:1.45;word-break:keep-all}
+
+  .note{margin:26px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+
+  /* 영상 보기 */
+  dialog{
+    width:min(94vw,420px);max-height:94svh;padding:0;border:0;border-radius:22px;
+    background:#101a26;color:var(--ink);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  dialog::backdrop{background:rgba(4,8,13,.82)}
+  dialog video{display:block;width:100%;max-height:66svh;aspect-ratio:9/16;object-fit:contain;background:#000}
+  .info{padding:16px 18px 20px}
+  .info h3{margin:0 0 6px;font:400 1.22rem/1.35 var(--display);word-break:keep-all}
+  .info p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .x{margin-left:auto}
+</style>
+</head>
+<body>
+
+<div class="wrap lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon" aria-hidden="true">🔒</div>
+    <h1>불량리키 스페셜</h1>
+    <p>비밀번호를 입력하면 최종 4편을 볼 수 있어요.</p>
+    <form class="lock-form" id="lockForm" autocomplete="off">
+      <input class="lock-input" id="lockInput" type="password" inputmode="numeric" placeholder="비밀번호 입력" autocomplete="off" maxlength="4" aria-label="비밀번호">
+      <button class="btn btn-primary" type="submit">확인</button>
+    </form>
+    <div class="lock-error" id="lockError" role="alert" aria-live="polite"></div>
+    <div class="lock-home"><a href="./">← 홈으로</a></div>
+  </div>
+</div>
+
+<div class="wrap" id="page" hidden>
+  <header class="top">
+    <div class="title-box">
+      <h1><span class="tag">Special</span>불량리키 스페셜</h1>
+      <p>숨김 아카이브 · 최종 4편</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="lockBtn" type="button">🔒 잠그기</button>
+      <a class="btn" href="./">← 홈으로</a>
+    </div>
+  </header>
+
+  <ul class="grid" id="grid" aria-label="불량리키 스페셜 영상"></ul>
+
+  <p class="note">이 페이지는 불량리키 스페셜 전용 숨김 페이지예요. 메인 홈페이지에는 보이지 않습니다.</p>
+</div>
+
+<dialog id="dlg" aria-label="영상 보기">
+  <video id="vid" controls playsinline preload="metadata"></video>
+  <div class="info">
+    <h3 id="dt"></h3>
+    <p id="dm"></p>
+    <div class="nav">
+      <button class="btn" id="prev" type="button">이전</button>
+      <button class="btn" id="next" type="button">다음</button>
+      <button class="btn x" id="close" type="button">닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p class="wrap">이 페이지는 자바스크립트로 불러와요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 비밀번호 잠금 — admin.html과 같은 salt·해시(비밀번호 원문은 저장하지 않음) */
+  var LOCK_SALT = 'rikki-admin-v1:';
+  var LOCK_HASH = 'd3fe8dc3780e0416ba9a76fe2fa4ecb94f16f3003b09a93215016ed8b3094ea4';
+  var LOCK_KEY = 'rikki-special-unlocked';
+
+  /* 불량리키 스페셜 최종 4편 (최신작부터 1→4) */
+  var SPECIAL = [
+    {
+      title: '하트 스티커와 두 개의 우유병',
+      meta: '30.0초 · 무대사 3D · SFX 전용',
+      video: 'videos/special-heart-sticker.mp4',
+      thumb: 'images/special_heart_sticker_thumb.jpg',
+      alt: '저녁 골목 계단에 나란히 앉아 우유병을 들고 마주 보며 웃는 사막여우 리키와 토끼 친구'
+    },
+    {
+      title: '무대사 · 좋아하는 친구 앞 고장',
+      meta: '29.6초 · 글로벌 무대사 슬랩스틱',
+      video: 'videos/special-silent-crush.mp4',
+      thumb: 'images/special_silent_crush_thumb.jpg',
+      alt: '계단에 앉아 한쪽 눈을 윙크하며 엄지척하는 사막여우 리키'
+    },
+    {
+      title: '좋아하는 사람 앞에서 왜 바보가 될까',
+      meta: '50.8초 · 불량 리키 연애 심리',
+      video: 'videos/special-crush.mp4',
+      thumb: 'images/special_crush_thumb.jpg',
+      alt: '옆눈을 흘기며 시크하게 웃는 사막여우 리키의 클로즈업'
+    },
+    {
+      title: '기본적 귀인 오류 v2',
+      meta: '35.7초 · 불량 리키 특별판 · 밝은 회색 나시',
+      video: 'videos/special-fae-v2.mp4',
+      thumb: 'images/special_fae_v2_thumb.jpg',
+      alt: '밝은 회색 나시를 입고 카메라를 바라보며 웃는 사막여우 리키의 클로즈업'
+    }
+  ];
+
+  var lockScreen = document.getElementById('lockScreen');
+  var page = document.getElementById('page');
+  var lockForm = document.getElementById('lockForm');
+  var lockInput = document.getElementById('lockInput');
+  var lockError = document.getElementById('lockError');
+  var grid = document.getElementById('grid');
+  var dlg = document.getElementById('dlg');
+  var vid = document.getElementById('vid');
+  var dt = document.getElementById('dt');
+  var dm = document.getElementById('dm');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var closeBtn = document.getElementById('close');
+  var rendered = false;
+  var cur = 0;
+
+  async function hashPasscode(value){
+    var bytes = new TextEncoder().encode(LOCK_SALT + value);
+    var buf = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  function renderGrid(){
+    if(rendered) return;
+    rendered = true;
+    var frag = document.createDocumentFragment();
+    SPECIAL.forEach(function(item, i){
+      var li = document.createElement('li');
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'card';
+      card.setAttribute('aria-label', item.title + ' 보기');
+      card.addEventListener('click', function(){ openVideo(i); });
+
+      var pic = document.createElement('span');
+      pic.className = 'pic';
+      var img = document.createElement('img');
+      img.src = item.thumb;
+      img.alt = item.alt || item.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      pic.appendChild(img);
+
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = '0' + (i + 1);
+      pic.appendChild(num);
+
+      var play = document.createElement('span');
+      play.className = 'play';
+      play.setAttribute('aria-hidden', 'true');
+      play.textContent = '▶';
+      pic.appendChild(play);
+
+      var body = document.createElement('span');
+      body.className = 'body';
+      var t = document.createElement('span');
+      t.className = 't';
+      t.textContent = item.title;
+      var m = document.createElement('span');
+      m.className = 'm';
+      m.textContent = item.meta;
+      body.appendChild(t);
+      body.appendChild(m);
+
+      card.appendChild(pic);
+      card.appendChild(body);
+      li.appendChild(card);
+      frag.appendChild(li);
+    });
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+  }
+
+  function clearGrid(){
+    grid.innerHTML = '';
+    rendered = false;
+  }
+
+  function stopVideo(){
+    try { vid.pause(); } catch(e){}
+    vid.removeAttribute('src');
+    try { vid.load(); } catch(e){}
+  }
+
+  function openVideo(i){
+    cur = i;
+    var item = SPECIAL[i];
+    if(!item) return;
+    dt.textContent = item.title;
+    dm.textContent = item.meta;
+    prevBtn.disabled = i <= 0;
+    nextBtn.disabled = i >= SPECIAL.length - 1;
+    vid.src = item.video;
+    vid.setAttribute('aria-label', item.title);
+    if(!dlg.open) dlg.showModal();
+    var p = vid.play();
+    if(p && p.catch) p.catch(function(){});
+  }
+
+  prevBtn.addEventListener('click', function(){ if(cur > 0) openVideo(cur - 1); });
+  nextBtn.addEventListener('click', function(){ if(cur < SPECIAL.length - 1) openVideo(cur + 1); });
+  closeBtn.addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('close', function(){ stopVideo(); });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+
+  function showPage(){
+    lockScreen.hidden = true;
+    page.hidden = false;
+    lockError.textContent = '';
+    lockInput.value = '';
+    renderGrid();
+  }
+
+  function showLock(){
+    if(dlg.open) dlg.close();
+    stopVideo();
+    page.hidden = true;
+    lockScreen.hidden = false;
+    lockError.textContent = '';
+    lockInput.value = '';
+    clearGrid();
+    lockInput.focus();
+  }
+
+  lockForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var value = lockInput.value.trim();
+    try {
+      var digest = await hashPasscode(value);
+      if(value && digest === LOCK_HASH){
+        try { sessionStorage.setItem(LOCK_KEY, '1'); } catch(err){}
+        showPage();
+      } else {
+        lockError.textContent = '비밀번호가 맞지 않아요.';
+        lockInput.value = '';
+        lockInput.focus();
+      }
+    } catch(err){
+      lockError.textContent = '비밀번호가 맞지 않아요.';
+    }
+  });
+
+  document.getElementById('lockBtn').addEventListener('click', function(){
+    try { sessionStorage.removeItem(LOCK_KEY); } catch(err){}
+    showLock();
+  });
+
+  var unlockedNow = false;
+  try { unlockedNow = sessionStorage.getItem(LOCK_KEY) === '1'; } catch(err){}
+  if(unlockedNow){
+    showPage();
+  } else {
+    lockInput.focus();
+  }
+})();
+</script>
+</body>
+</html>
