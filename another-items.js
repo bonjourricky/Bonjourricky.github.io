@@ -19,7 +19,7 @@ const ANOTHER_VIDEOS = [
     cat: 'momochi',
     title: '리키와 모찌 · 옥상 코믹 댄스',
     meta: '45.0초 · 리키와 모찌',
-    video: 'videos/another-rooftop-dance-45s.mp4',
+    video: 'videos/another-rooftop-dance-45s.mp4?v=2',
     thumb: 'images/another-rooftop-45s-thumb.jpg',
     alt: '옥상에서 볼을 맞대고 웃으며 브이를 하는 사막여우 리키와 분홍 니트를 입은 토끼 모찌'
   },
