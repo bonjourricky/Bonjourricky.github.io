@@ -19,9 +19,9 @@ const ANOTHER_VIDEOS = [
     cat: 'momochi',
     title: '리키와 모찌 · 여름 하늘 여행 필름 (3D)',
     meta: '약 20초 · 무대사 힐링 필름 · 리키와 모찌',
-    video: 'videos/another-summer-film-3d.mp4',
-    thumb: 'images/another-summer-film-3d-thumb.jpg',
-    alt: '청량한 여름 하늘과 커다란 구름 아래, 물웅덩이에 비친 자신들을 내려다보는 3D 사막여우 리키와 분홍 리본·분홍 니트의 토끼 모찌'
+    video: 'videos/another-summer-film-3d.mp4?v=2',
+    thumb: 'images/another-summer-film-3d-thumb.jpg?v=2',
+    alt: '청량한 여름 하늘과 커다란 구름 아래, 물웅덩이에 비친 자신들을 내려다보며 웃는 민트 헤드폰의 3D 사막여우 리키와 분홍 리본·분홍 니트의 토끼 모찌'
   },
   {
     cat: 'momochi',
