@@ -34,10 +34,10 @@ const ANOTHER_VIDEOS = [
   {
     cat: 'momochi',
     title: '리키와 모찌 · 겨울 복도 미러링 댄스',
-    meta: '15.0초 · 리키와 모찌',
-    video: 'videos/another-hallway-dance-15s.mp4',
-    thumb: 'images/another-hallway-15s-thumb.jpg',
-    alt: '불빛 장식이 걸린 겨울 복도에서 코를 맞대고 마주 보는 사막여우 리키와 빨간 목도리를 한 토끼 모찌'
+    meta: '45.0초 · 리키와 모찌',
+    video: 'videos/another-hallway-dance-15s.mp4?v=2',
+    thumb: 'images/another-hallway-15s-thumb.jpg?v=2',
+    alt: '불빛 장식이 걸린 겨울 복도에서 나란히 눈을 감고 환하게 웃으며 하이킥을 차는 사막여우 리키와 빨간 목도리를 한 토끼 모찌'
   },
   {
     cat: 'momochi',
