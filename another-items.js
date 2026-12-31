@@ -17,6 +17,14 @@ const ANOTHER_CATEGORIES = [
 const ANOTHER_VIDEOS = [
   {
     cat: 'momochi',
+    title: 'Happy 2027! 새해 인사 카드',
+    meta: '8.9초 · 리키와 모찌',
+    video: 'videos/another-happy-2027-9s.mp4',
+    thumb: 'images/another-happy-2027-9s-thumb.jpg',
+    alt: '2026을 발차기로 보내고 파티 선글라스 쓴 리키와 모찌가 황금 2027 숫자 양옆에서 환하게 웃으며 2027을 맞이하는 9초 코믹 새해 인사 카드'
+  },
+  {
+    cat: 'momochi',
     title: '리키와 모찌 · 여름 하늘 여행 필름 (3D)',
     meta: '약 20초 · 무대사 힐링 필름 · 리키와 모찌',
     video: 'videos/another-summer-film-3d.mp4?v=2',
