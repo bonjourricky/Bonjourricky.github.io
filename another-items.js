@@ -3,7 +3,10 @@
    - another.html 은 이 파일만 불러옵니다. (index.html의 items.js와 별개)
    - 새 영상을 올릴 때: 영상은 videos/ 폴더에, 썸네일은 images/ 폴더에 넣고
      아래 ANOTHER_VIDEOS 맨 위에 항목 하나만 추가하면 돼요.
-   - cat 값: 'momochi' (리키와 모찌) / 'delinquent' (불량 리키)
+   - cat 값: 'momochi' (리키와 모찌) / 'comic' (코믹 스페셜)
+     (예전 이름 'delinquent'도 comic으로 자동 처리돼요)
+   - 새 시리즈(예: '참깨 일기')는 ANOTHER_CATEGORIES에 한 줄 추가하고
+     영상 항목에 같은 cat 값을 적으면 탭이 저절로 생겨요.
    - 맨 위가 최신순으로 보여요.
    ========================================================= */
 
@@ -11,10 +14,18 @@
 const ANOTHER_CATEGORIES = [
   { key: 'all', label: '전체' },
   { key: 'momochi', label: '리키와 모찌' },
-  { key: 'delinquent', label: '불량 리키' }
+  { key: 'comic', label: '코믹 스페셜' }
 ];
 
 const ANOTHER_VIDEOS = [
+  {
+    cat: 'comic',
+    title: '결재라인 편 · 수정 세 번 넘기면 끝',
+    meta: '46.5초 · 오피스 코믹 풍자 · 리키와 모찌',
+    video: 'videos/another-approval-pipeline-v6.mp4',
+    thumb: 'images/another-approval-pipeline-v6-thumb.jpg',
+    alt: '그을음이 묻은 채 둘 다 갈색 서류철을 꼭 쥐고 멍하게 서로 바라보는 리키와 모찌의 오피스 코믹 풍자 영상'
+  },
   {
     cat: 'momochi',
     title: 'Happy 2027! 새해 인사 카드',
@@ -56,7 +67,7 @@ const ANOTHER_VIDEOS = [
     alt: '옥상에서 나란히 서서 윙크하며 발바닥 브이를 하는 사막여우 리키와 토끼 모찌'
   },
   {
-    cat: 'delinquent',
+    cat: 'comic',
     title: '하트 스티커와 두 개의 우유병',
     meta: '30.0초 · 무대사 3D · SFX 전용 · 불량 리키',
     video: 'videos/special-heart-sticker.mp4',
@@ -64,7 +75,7 @@ const ANOTHER_VIDEOS = [
     alt: '저녁 골목 계단에 나란히 앉아 우유병을 들고 마주 보며 웃는 사막여우 리키와 토끼 친구'
   },
   {
-    cat: 'delinquent',
+    cat: 'comic',
     title: '무대사 불량 리키 · 좋아하는 친구 앞 고장',
     meta: '29.5초 · 글로벌 무대사 슬랩스틱 · 불량 리키',
     video: 'videos/special-silent-crush.mp4',
@@ -72,7 +83,7 @@ const ANOTHER_VIDEOS = [
     alt: '계단에 앉아 한쪽 눈을 윙크하며 엄지척하는 사막여우 리키'
   },
   {
-    cat: 'delinquent',
+    cat: 'comic',
     title: '좋아하는 사람 앞에서 왜 바보가 될까',
     meta: '50.8초 · 불량 리키 연애 심리',
     video: 'videos/special-crush.mp4',
@@ -80,7 +91,7 @@ const ANOTHER_VIDEOS = [
     alt: '옆눈을 흘기며 시크하게 웃는 사막여우 리키의 클로즈업'
   },
   {
-    cat: 'delinquent',
+    cat: 'comic',
     title: '불량 리키 · 기본귀속오류',
     meta: '35.7초 · 불량 리키 특별판 · 밝은 회색 나시',
     video: 'videos/special-fae-v2.mp4',

@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0e1620">
 <meta name="color-scheme" content="dark">
 <title>어나더 스토리 · 리키의 아카이브</title>
-<meta name="description" content="사막여우 리키의 어나더 스토리 — 리키와 모찌의 댄스와 불량 리키 편을 모아둔 리키의 아카이브.">
+<meta name="description" content="사막여우 리키의 어나더 스토리 — 리키와 모찌의 댄스·필름과 코믹 스페셜을 모아둔 리키의 아카이브.">
 <meta property="og:title" content="어나더 스토리 · 리키의 아카이브">
-<meta property="og:description" content="사막여우 리키의 어나더 스토리 — 리키와 모찌의 댄스와 불량 리키 편을 모아둔 리키의 아카이브.">
+<meta property="og:description" content="사막여우 리키의 어나더 스토리 — 리키와 모찌의 댄스·필름과 코믹 스페셜을 모아둔 리키의 아카이브.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://xn--oy2b233b.xn--hu5b25b77nvwc.xn--3e0b707e/images/another-rooftop-45s-thumb.jpg">
@@ -68,16 +68,20 @@
   .title-box p b{color:var(--ink);font-weight:400}
   .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
-  /* 카테고리 필터 */
+  /* 3분류 탭 — 마음 한 컷(index.html) · 리키와 모찌 · 코믹 스페셜 */
   .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
   .pill{
+    display:inline-flex;align-items:center;
     padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;
-    font-size:14px;line-height:1.4;color:var(--ink);
+    font-size:14px;line-height:1.4;color:var(--ink);text-decoration:none;
     transition:background .15s,border-color .15s,color .15s;
   }
   .pill:hover{border-color:var(--fox);color:var(--fox)}
   .pill.on{background:var(--mint);border-color:var(--mint);color:#102019}
   .pill.on:hover{color:#102019}
+  .pill.home{border-color:rgba(244,176,106,.55);background:rgba(244,176,106,.12);color:var(--fox)}
+  .pill.home:hover{background:var(--fox);border-color:var(--fox);color:#1b1208}
+  @media (max-width:480px){.tabs{gap:6px}.pill{padding:8px 12px;font-size:13px}}
 
   .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   @media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
@@ -99,7 +103,7 @@
     position:absolute;top:10px;right:10px;padding:2px 9px;border-radius:999px;
     background:rgba(10,16,24,.72);color:var(--mint);font:700 11px/1.5 var(--body);letter-spacing:.02em;
   }
-  .card.is-delinquent .badge{color:var(--rose)}
+  .card.is-comic .badge,.card.is-delinquent .badge{color:var(--rose)}
   .card .play{
     position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;
     background:rgba(10,16,24,.72);color:var(--mint);display:flex;align-items:center;justify-content:center;
@@ -136,18 +140,15 @@
   <header class="top">
     <div class="title-box">
       <h1><span class="tag">Another</span>어나더 스토리</h1>
-      <p>리키의 또 다른 이야기 · <b id="count">총 7편</b></p>
-    </div>
-    <div class="actions">
-      <a class="btn" href="./">← 인지심리 아카이브</a>
+      <p>리키의 또 다른 이야기 · <b id="count">총 10편</b></p>
     </div>
   </header>
 
-  <div class="tabs" id="tabs" role="group" aria-label="카테고리 고르기"></div>
+  <nav class="tabs" id="tabs" aria-label="영상 분류"></nav>
 
   <ul class="grid" id="grid" aria-label="어나더 스토리 영상"></ul>
 
-  <p class="note">사막여우 리키의 댄스와 불량 리키 편을 모아둔 공개 페이지예요.<br><a href="./">인지심리 아카이브 보러 가기 →</a></p>
+  <p class="note">사막여우 리키와 모찌의 댄스·필름, 그리고 코믹 스페셜을 모아둔 공개 페이지예요.<br><a href="./">마음 한 컷 보러 가기 →</a></p>
 </div>
 
 <dialog id="dlg" aria-label="영상 보기">
@@ -176,6 +177,19 @@
     for(var i = 0; i < CATS.length; i++){ if(CATS[i].key === key) return CATS[i].label; }
     return '';
   }
+  /* 예전 이름 'delinquent' 는 'comic'(코믹 스페셜)으로 이어 받아요 */
+  function normCat(key){ return key === 'delinquent' ? 'comic' : key; }
+  function catFromUrl(){
+    var c = '';
+    try{
+      var p = new URLSearchParams(location.search);
+      c = p.get('cat') || p.get('tab') || '';
+    }catch(e){}
+    c = normCat(c);
+    if(!c) return 'all';
+    for(var i = 0; i < CATS.length; i++){ if(CATS[i].key === c) return c; }
+    return 'all';
+  }
 
   var tabs = document.getElementById('tabs');
   var grid = document.getElementById('grid');
@@ -188,26 +202,42 @@
   var nextBtn = document.getElementById('next');
   var closeBtn = document.getElementById('close');
 
-  var state = { cat: 'all' };
+  var state = { cat: catFromUrl() };
   var cur = [];
   var pos = 0;
 
+  function syncUrl(){
+    try{
+      var u = new URL(location.href);
+      u.searchParams.delete('tab');
+      if(state.cat === 'all') u.searchParams.delete('cat');
+      else u.searchParams.set('cat', state.cat);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }catch(e){}
+  }
+  function setCat(key){ state.cat = key; syncUrl(); render(); }
+
   function drawTabs(){
     tabs.innerHTML = '';
+    var home = document.createElement('a');
+    home.className = 'pill home';
+    home.href = './';
+    home.textContent = '← 마음 한 컷';
+    tabs.appendChild(home);
     CATS.forEach(function(c){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'pill' + (state.cat === c.key ? ' on' : '');
       b.textContent = c.label;
       b.setAttribute('aria-pressed', state.cat === c.key ? 'true' : 'false');
-      b.addEventListener('click', function(){ state.cat = c.key; render(); });
+      b.addEventListener('click', function(){ setCat(c.key); });
       tabs.appendChild(b);
     });
   }
 
   function render(){
     drawTabs();
-    cur = ITEMS.filter(function(v){ return state.cat === 'all' || v.cat === state.cat; });
+    cur = ITEMS.filter(function(v){ return state.cat === 'all' || normCat(v.cat) === state.cat; });
     countEl.textContent = '총 ' + cur.length + '편';
     grid.innerHTML = '';
 
@@ -224,7 +254,7 @@
       var li = document.createElement('li');
       var card = document.createElement('button');
       card.type = 'button';
-      card.className = 'card' + (item.cat === 'delinquent' ? ' is-delinquent' : '');
+      card.className = 'card' + (normCat(item.cat) === 'comic' ? ' is-comic' : '');
       card.setAttribute('aria-label', item.title + ' 보기');
       card.addEventListener('click', function(){ openVideo(i); });
 
@@ -244,7 +274,7 @@
 
       var badge = document.createElement('span');
       badge.className = 'badge';
-      badge.textContent = catLabel(item.cat);
+      badge.textContent = catLabel(normCat(item.cat));
       pic.appendChild(badge);
 
       var play = document.createElement('span');
@@ -297,6 +327,7 @@
 
   prevBtn.addEventListener('click', function(){ if(pos > 0) openVideo(pos - 1); });
   nextBtn.addEventListener('click', function(){ if(pos < cur.length - 1) openVideo(pos + 1); });
+  window.addEventListener('popstate', function(){ state.cat = catFromUrl(); render(); });
   closeBtn.addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('close', function(){ stopVideo(); });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
